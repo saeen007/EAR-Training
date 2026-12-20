@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EAR TRAINING: learn synthesis by ear on the M-VAVE FM-1</title>
+<meta name="description" content="Free firmware for the M-VAVE FM-1 pocket synth that teaches synthesis by ear: hear a target sound, recreate it with the knobs, check your match. 16 lessons, 71 sounds. Try it in your browser.">
+<meta property="og:title" content="EAR TRAINING for the M-VAVE FM-1">
+<meta property="og:description" content="Hear a sound, rebuild it with the knobs, learn synthesis. Free firmware with 16 lessons and 71 sounds.">
+<meta property="og:image" content="media/how-to-poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230f1012%27/%3E%3Cpath d=%27M4 17c3-9 6-9 8 0s5 9 8 0 5-9 8 0%27 stroke=%27%23f2a33a%27 stroke-width=%273%27 fill=%27none%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav" aria-label="Site">
+  <div class="nav-in">
+    <a class="brand" href="./"><span class="dot" aria-hidden="true"></span>EAR TRAINING</a>
+    <span class="ver" data-version>V22</span>
+    <div class="nav-links">
+      <a href="#watch">Watch</a>
+      <a href="emulator/">Try it</a>
+      <a href="#lessons">Lessons</a>
+      <a href="#install">Install</a>
+      <a href="manual.html">Manual</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="https://github.com/saeen007/EAR-Training">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <p class="kicker">Firmware for the M-VAVE FM-1</p>
+      <h1>Learn synthesis <span>by ear</span></h1>
+      <p class="lead">EAR TRAINING turns the FM-1 into a sound-matching game. It plays you a target sound, and you rebuild it with the knobs. Hold SAVE to check, then move on to the next one. Sixteen lessons and 71 sounds take you from a single waveform to full classic patches.</p>
+      <div class="btns">
+        <a class="btn primary" href="emulator/">Try it in your browser</a>
+        <a class="btn" href="https://github.com/saeen007/EAR-Training/releases/latest">Download <small data-version>V22</small></a>
+        <a class="btn" href="manual.html">Read the manual</a>
+      </div>
+    </div>
+    <figure class="device">
+      <img src="media/boot.gif" width="360" height="360" alt="The EAR TRAINING startup animation on the FM-1's screen: an oscilloscope trace sweeps through four waveforms, then the title appears.">
+      <p>The FM-1's screen, startup animation</p>
+    </figure>
+  </header>
+</div>
+
+<section id="watch">
+  <div class="wrap">
+    <p class="kicker">40-second tour</p>
+    <h2>See how a round works</h2>
+    <p class="lead">Recorded from the real firmware, with its real sound: pick a lesson, hear the target, change your sound, check, get a hint, and match it.</p>
+    <div class="video">
+      <video controls preload="metadata" poster="media/how-to-poster.jpg" playsinline>
+        <source src="media/how-to.mp4" type="video/mp4">
+        Your browser can't play this video. <a href="media/how-to.mp4">Download it (MP4)</a>.
+      </video>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <p class="kicker">How it works</p>
+    <h2>Hear it, rebuild it, check it</h2>
+    <div class="steps">
+      <div class="step">
+        <img src="media/screens/intro.png" width="480" height="480" loading="lazy" alt="Intro screen: NEW SOUND, PURE TONE, with what you can change.">
+        <h3>Hear the target</h3>
+        <p>Each sound starts by playing its target once. <b>SEL</b> flips between the target and your sound; play the keys to compare.</p>
+      </div>
+      <div class="step">
+        <img src="media/screens/edit-wave.png" width="480" height="480" loading="lazy" alt="Edit screen showing oscillator 1's square wave and the four knob values.">
+        <h3>Change your sound</h3>
+        <p>Knobs 1–4 change the controls this lesson is about. The others are locked, so you can focus on one idea at a time.</p>
+      </div>
+      <div class="step">
+        <img src="media/screens/not-quite.png" width="480" height="480" loading="lazy" alt="Result screen: NOT QUITE, 0 of 1 right.">
+        <h3>Check</h3>
+        <p>Hold <b>SAVE</b>. If it's not right yet, you see how many controls match. <b>REC</b> gives up to three hints.</p>
+      </div>
+      <div class="step">
+        <img src="media/screens/matched.png" width="480" height="480" loading="lazy" alt="Matched screen with one star.">
+        <h3>Matched</h3>
+        <p>Fewer tries and hints earn more stars. The next sound loads by itself, and finishing a lesson unlocks the next.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="try">
+  <div class="wrap try">
+    <div>
+      <p class="kicker">No FM-1? No problem</p>
+      <h2>Try it in your browser</h2>
+      <p class="lead">The emulator runs the same firmware code, compiled for the web: the screen, the synth, the lessons and the matching. Your progress is saved in your browser. Headphones help with the subtle lessons.</p>
+      <div class="btns"><a class="btn primary" href="emulator/">Open the emulator</a></div>
+    </div>
+    <a class="shot" href="emulator/"><img src="media/screens/filter-curve.png" width="480" height="480" loading="lazy" alt="The filter page in the emulator, with the filter's response curve."></a>
+  </div>
+</section>
+
+<section id="lessons">
+  <div class="wrap">
+    <p class="kicker">The course</p>
+    <h2>16 lessons, 71 sounds</h2>
+    <p class="lead">Each lesson unlocks a few controls and gives you four or five sounds to match. After that, Free play opens every control with no target.</p>
+    <ol class="lessons">
+      <li><b><em>1</em>Waveforms</b><span>Sine, triangle, saw and square: pure, soft, buzzy, hollow.</span></li>
+      <li><b><em>2</em>Pitch</b><span>Octaves and semitones, against the same key.</span></li>
+      <li><b><em>3</em>Filter cutoff</b><span>A low-pass filter darkens the sound.</span></li>
+      <li><b><em>4</em>Resonance</b><span>A nasal peak at the cutoff that can whistle.</span></li>
+      <li><b><em>5</em>Filter types</b><span>Low-pass, high-pass, band-pass, 12 and 24 dB.</span></li>
+      <li><b><em>6</em>Amp envelope</b><span>Attack, decay, sustain and release.</span></li>
+      <li><b><em>7</em>Filter envelope</b><span>Moving the cutoff on every note.</span></li>
+      <li><b><em>8</em>Two oscillators</b><span>Layering, intervals and detune.</span></li>
+      <li><b><em>9</em>Pulse width</b><span>Thin pulses and lush PWM.</span></li>
+      <li><b><em>10</em>LFO</b><span>Vibrato, tremolo, wobble and random steps.</span></li>
+      <li><b><em>11</em>Sub and noise</b><span>Weight below, breath and air on top.</span></li>
+      <li><b><em>12</em>Unison</b><span>Stacked, detuned voices, up to a supersaw.</span></li>
+      <li><b><em>13</em>Two filters</b><span>Routing, series and parallel.</span></li>
+      <li><b><em>14</em>Glide and mono</b><span>Slides, legato and mono leads.</span></li>
+      <li><b><em>15</em>Effects</b><span>Chorus and delay.</span></li>
+      <li><b><em>16</em>Classic patches</b><span>Acid bass, supersaw lead, brass, pad, pluck.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="synth">
+  <div class="wrap">
+    <p class="kicker">Under the hood</p>
+    <h2>A complete subtractive synth</h2>
+    <p class="lead">Every target is made with the same synth you edit, so anything you hear, you can build.</p>
+    <div class="cards">
+      <div class="card"><h3>Two oscillators</h3><p>Sine, triangle, saw and square with pulse width. Octave, semitone, fine, level and hard sync.</p></div>
+      <div class="card"><h3>Sub and noise</h3><p>A sub one or two octaves down, square or sine, and noise with adjustable colour.</p></div>
+      <div class="card"><h3>Two filters</h3><p>LP12, LP24, band-pass and high-pass with resonance, drive, envelope and key tracking. Send each source to filter 1, 2 or both; run them in parallel or series.</p></div>
+      <div class="card"><h3>Envelopes and LFOs</h3><p>An amp ADSR and a second free ADSR. Two LFOs: sine, triangle, saw, square and sample &amp; hold, with fade-in.</p></div>
+      <div class="card"><h3>Mod matrix</h3><p>Eight slots: LFOs, envelopes, velocity, key, mod wheel or random into pitch, pulse width, levels, filters, rates, pan and more.</p></div>
+      <div class="card"><h3>Unison, glide, effects</h3><p>Up to 7 unison voices with detune, blend and spread. Poly, mono or legato with glide. Chorus and delay.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap"><div class="read">
+    <p class="kicker">Install</p>
+    <h2>Put it on your FM-1</h2>
+    <p class="lead">You need a desktop computer with Chrome or Edge, and a USB data cable. Installing replaces the FM-1's groovebox firmware until you switch back.</p>
+    <div class="prose">
+      <ol>
+        <li><b>Back up</b> your projects, voices and samples with M-VAVE's tools first.</li>
+        <li>From the <a href="https://github.com/saeen007/EAR-Training/releases/latest">latest release</a>, download <code>ear-training-updater.html</code>.</li>
+        <li>Plug in the FM-1 and switch it on. Open the file in Chrome or Edge and allow MIDI with SysEx when asked.</li>
+        <li>Install, and keep the cable in until the FM-1 restarts into EAR TRAINING.</li>
+      </ol>
+      <p class="note"><b>Going back:</b> the same updater page offers M-VAVE's original V15 firmware. The release also has <code>ear-training.fwsc</code> for other FM-1 installers. If an update ever stalls, see <a href="manual.html#recovery">recovery</a> in the manual.</p>
+      <p>EAR TRAINING is an independent project built on M-VAVE's open-source FM1 Open SDK. It isn't made or supported by M-VAVE, and you install it at your own risk.</p>
+    </div>
+  </div></div>
+</section>
+
+<section id="build">
+  <div class="wrap"><div class="read">
+    <p class="kicker">Source</p>
+    <h2>Build it yourself</h2>
+    <p class="lead">On Linux, with JieLi's toolchain (the script fetches it):</p>
+    <pre><code>git clone https://github.com/saeen007/EAR-Training.git
+cd EAR-Training
+linux/get_toolchain.sh        # once
+linux/build.py --updater      # build/ear-training.fwsc and ear-training-updater.html</code></pre>
+    <p class="lead">Windows uses M-VAVE's own build. Details are in the <a href="https://github.com/saeen007/EAR-Training#readme">README</a>, and every change is in the <a href="changelog.html">changelog</a>.</p>
+  </div></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>EAR TRAINING <span data-version>V22</span> · GPL-3.0 with the FM1 SDK linking exception · Not affiliated with M-VAVE</span>
+    <span><a href="manual.html">Manual</a> · <a href="changelog.html">Changelog</a> · <a href="https://github.com/saeen007/EAR-Training">Source</a></span>
+  </div>
+</footer>
+</body>
+</html>

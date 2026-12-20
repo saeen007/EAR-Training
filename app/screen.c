@@ -4,6 +4,7 @@
  * once and groove_screen_control from its control loop. */
 #include "fm1.h"
 #include "fm1_device.h"
+#include "version.h"
 #include "timbre/synth.h"
 #include "timbre/crumb.h"
 #include "timbre/selftest.h"
@@ -507,7 +508,7 @@ static void draw_settings(void)
 {
     gfx_fill(0, 0, 240, 26, C_BAR);
     gfx_text(8, 10, "SETTINGS", 1, C_TEXT);
-    gfx_text_right(232, 10, "EAR TRAINING V21", 1, C_DIM);
+    gfx_text_right(232, 10, "EAR TRAINING " FM1_RELEASE_VERSION, 1, C_DIM);   /* from version.h */
     static const char *const diff[] = {"EASY", "NORMAL", "HARD"};
     gfx_text(10, 44, "KNOB 1  DIFFICULTY", 1, C_DIM);
     gfx_text(10, 58, diff[progress.difficulty], 2, C_CYAN);

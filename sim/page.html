@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EAR TRAINING simulator</title>
 <meta name="claude:search" content="A browser simulator of EAR TRAINING, a sound-matching synthesis trainer firmware for the M-VAVE FM-1 pocket synth. You hear a target sound, turn the synth's knobs to recreate it, and hold SAVE to check the match. A dark FM-1 style panel with a working colour screen, encoders, buttons and a 27-key keyboard, running the real firmware code compiled to WebAssembly.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230f1012%27/%3E%3Cpath d=%27M4 17c3-9 6-9 8 0s5 9 8 0 5-9 8 0%27 stroke=%27%23f2a33a%27 stroke-width=%273%27 fill=%27none%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -20,10 +21,15 @@ button{font:inherit;color:inherit}
 header{max-width:1240px;margin:0 auto;padding:22px 16px 6px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
 h1{margin:0;font:700 34px/1.05 "Inter Tight",sans-serif}
 header p{margin:0;color:var(--dim);max-width:62ch}
+.simver{font:600 13px/1 Inter,sans-serif;color:var(--amber);border:1px solid rgba(242,163,58,.4);border-radius:999px;padding:4px 8px;vertical-align:middle}
+.simnav{display:flex;gap:16px;margin-left:auto}
+.simnav a{color:var(--dim);text-decoration:none;font-weight:500}
+.simnav a:hover{color:var(--ink)}
 </style>
 <header>
-  <h1>EAR TRAINING on the FM-1</h1>
+  <h1>EAR TRAINING on the FM-1 <span class="simver" data-version>V22</span></h1>
   <p>Hear the target, turn the knobs until yours sounds the same, then hold SAVE to check. This is the real firmware, compiled for your browser.</p>
+  <nav class="simnav" aria-label="Site"><a href="https://saeen007.github.io/EAR-Training/">Home</a><a href="https://saeen007.github.io/EAR-Training/manual.html">Manual</a><a href="https://github.com/saeen007/EAR-Training/releases/latest">Download</a></nav>
 </header>
 
 <style>

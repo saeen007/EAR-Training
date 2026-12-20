@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual · EAR TRAINING for the M-VAVE FM-1</title>
+<meta name="description" content="The complete EAR TRAINING manual: controls, lessons, matching rules, settings, installing and recovery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230f1012%27/%3E%3Cpath d=%27M4 17c3-9 6-9 8 0s5 9 8 0 5-9 8 0%27 stroke=%27%23f2a33a%27 stroke-width=%273%27 fill=%27none%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="nav" aria-label="Site">
+  <div class="nav-in">
+    <a class="brand" href="./"><span class="dot" aria-hidden="true"></span>EAR TRAINING</a>
+    <span class="ver" data-version>V22</span>
+    <div class="nav-links">
+      <a href="./#watch">Watch</a>
+      <a href="emulator/">Try it</a>
+      <a href="./#install">Install</a>
+      <a href="manual.html" aria-current="page">Manual</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="https://github.com/saeen007/EAR-Training">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap manual">
+<aside class="toc" aria-label="Contents">
+  <ol>
+    <li><a href="#start">Getting started</a></li>
+    <li><a href="#map">The lesson map</a></li>
+    <li><a href="#listen">Listening</a></li>
+    <li><a href="#edit">Changing your sound</a></li>
+    <li><a href="#check">Checking a match</a></li>
+    <li><a href="#hints">Hints</a></li>
+    <li><a href="#judging">How matches are judged</a></li>
+    <li><a href="#lessons">The lessons</a></li>
+    <li><a href="#free">Free play</a></li>
+    <li><a href="#settings">Settings</a></li>
+    <li><a href="#controls">Controls at a glance</a></li>
+    <li><a href="#synth">The synth</a></li>
+    <li><a href="#midi">MIDI</a></li>
+    <li><a href="#emulator">The emulator</a></li>
+    <li><a href="#install">Installing and going back</a></li>
+    <li><a href="#recovery">Recovery</a></li>
+    <li><a href="#trouble">Troubleshooting</a></li>
+  </ol>
+</aside>
+
+<article class="prose">
+  <p class="kicker">Manual · <span data-version>V22</span></p>
+  <h1 style="font-size:clamp(36px,5vw,54px)">EAR TRAINING manual</h1>
+  <p class="lead">Everything about playing, the lessons, and how your matches are judged. New here? The <a href="./#watch">40-second video</a> shows a whole round.</p>
+
+  <h2 id="start">Getting started</h2>
+  <p>EAR TRAINING is a sound-matching game. Each sound has a hidden <b>target</b>. You start from a patch that's close to it, but with the lesson's controls changed. Listen to both, turn the knobs until yours sounds the same, and hold <b>SAVE</b> to check.</p>
+  <p>At power-on, a three-second animation plays; any button, key or knob skips it. Then you're on the lesson map. Lesson 1 is open, and each lesson unlocks when you've matched every sound in the one before.</p>
+  <figure>
+    <img src="media/screens/boot.png" width="480" height="480" alt="Startup screen: EAR TRAINING, LEARN SYNTHESIS BY LISTENING.">
+    <img src="media/screens/map.png" width="480" height="480" alt="The lesson map: lesson 1 Waveforms open, the rest locked.">
+    <figcaption>The startup screen and the lesson map.</figcaption>
+  </figure>
+
+  <h2 id="map">The lesson map</h2>
+  <ul>
+    <li><b>ALGORITHM</b> (or <b>SELECT</b>) chooses a lesson. Locked lessons show a padlock.</li>
+    <li><b>PRESETS</b> chooses a sound in that lesson. It starts on the first one you haven't matched.</li>
+    <li><b>PLAY/STOP</b> starts the sound.</li>
+    <li>The bottom of the list is <b>Free play</b>: every control, no target.</li>
+    <li><b>GLO</b> opens <a href="#settings">settings</a>.</li>
+  </ul>
+  <p>The panel under the list shows the chosen sound's name and your stars for it.</p>
+
+  <h2 id="listen">Listening</h2>
+  <p>A new sound opens on its intro screen, which says what the lesson is about and which controls you can change. It plays the <b>target</b> once as a preview, using a short test phrase.</p>
+  <ul>
+    <li><b>SEL</b> switches between the <b>target</b> and <b>your</b> sound. The top-right corner always shows which one is playing: <b>TARGET</b> in amber, <b>YOURS</b> in cyan. SEL also stops the phrase, so you can play.</li>
+    <li><b>The keys</b> play whichever sound is selected. Pressing a key also stops the phrase. While the phrase plays, its notes light up on the keys.</li>
+    <li><b>PLAY/STOP</b> loops the test phrase, handy for tweaking hands-free. SEL or a key stops it.</li>
+    <li><b>SEQ</b> changes the phrase: held note, short notes, melody or bass line. Some sounds are easier to judge with a particular phrase; each sound picks a sensible one to start.</li>
+    <li><b>OCT−</b> and <b>OCT+</b> shift the keyboard; press both together to reset.</li>
+  </ul>
+  <p class="note">Compare on the <b>same key</b>. In the pitch lessons especially, the target may be an octave or a fifth away from the key you press.</p>
+
+  <h2 id="edit">Changing your sound</h2>
+  <p>Turning <b>KNOB 1–4</b> opens the edit screen and switches to <b>your</b> sound ("NOW PLAYING YOURS"). The four knobs change the four controls shown along the bottom; locked ones show a padlock and say "LOCKED IN THIS LESSON".</p>
+  <ul>
+    <li><b>EDIT</b> opens the oscillator pages; press again for the filter pages.</li>
+    <li><b>ENV</b> opens the envelopes, <b>LFO</b> the LFOs and mod matrix, <b>FX</b> the effects.</li>
+    <li><b>SELECT</b> steps through the pages in the current group. The top right shows the page number.</li>
+    <li>Turning a knob quickly moves in bigger steps.</li>
+  </ul>
+  <p>Pages draw what the controls do: the oscillator's waveform, the filter's response curve, the envelope's shape, the LFO's wave.</p>
+  <figure>
+    <img src="media/screens/edit-wave.png" width="480" height="480" alt="Oscillator page with a square wave.">
+    <img src="media/screens/filter-curve.png" width="480" height="480" alt="Filter page with a response curve.">
+    <img src="media/screens/envelope.png" width="480" height="480" alt="Envelope page with an ADSR shape.">
+    <figcaption>Oscillator, filter and envelope pages.</figcaption>
+  </figure>
+
+  <h2 id="check">Checking a match</h2>
+  <p><b>Hold SAVE</b> for about half a second. A short tap does nothing ("HOLD SAVE TO CHECK"), so you can't check by accident.</p>
+  <ul>
+    <li><b>Not quite:</b> the result screen shows how many of the checked controls are right. On Easy and Normal, it names the wrong ones and which way to turn them; on Hard, only which ones. Any knob takes you back to editing.</li>
+    <li><b>Matched:</b> you get stars, and after 2.5 seconds (4 at the end of a lesson) the next sound you haven't matched loads by itself. <b>PLAY/STOP</b> goes straight away; <b>SEL</b> stays, so you can compare once more.</li>
+  </ul>
+  <p>Stars: <b>3</b> for one or two tries with no hints, <b>2</b> for up to four tries and one hint, otherwise <b>1</b>. Your best result for each sound is kept.</p>
+  <figure>
+    <img src="media/screens/not-quite.png" width="480" height="480" alt="NOT QUITE result screen.">
+    <img src="media/screens/matched.png" width="480" height="480" alt="MATCHED screen with stars.">
+    <img src="media/screens/lesson-complete.png" width="480" height="480" alt="Lesson complete screen.">
+  </figure>
+
+  <h2 id="hints">Hints</h2>
+  <p>Press <b>REC</b> for a hint; each press is stronger, up to three:</p>
+  <ol>
+    <li><b>Listen for:</b> what to pay attention to.</li>
+    <li><b>Look at:</b> which control is off.</li>
+    <li><b>Try this:</b> which way to turn it, or, for a choice like a waveform, to try another option.</li>
+  </ol>
+  <p>Hints work the same on every difficulty, and they cost stars, so try listening first.</p>
+
+  <h2 id="judging">How matches are judged</h2>
+  <p>Targets are made with the same synth you edit, so EAR TRAINING compares settings, not recordings, in steps that follow hearing: cutoff and LFO rate move about a semitone per step, and times about 7.5% per step.</p>
+  <ul>
+    <li><b>Only what you can hear counts.</b> Decay is ignored when sustain is full, pulse width when the wave isn't square, an oscillator's settings when its level is zero, and so on.</li>
+    <li><b>Pitch is one number.</b> Octave, semitone and fine tune are added up, so OCT +1 and SEMI +12 both match a target an octave up. A miss names OCTAVE, SEMI or FINE by the size of the gap.</li>
+    <li><b>Swapping oscillators 1 and 2</b> counts as the same sound, and mod matrix slots match in any order.</li>
+  </ul>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Tolerance</th><th>Easy</th><th>Normal</th><th>Hard</th></tr></thead>
+    <tbody>
+      <tr><td>Levels</td><td>±14</td><td>±10</td><td>±6</td></tr>
+      <tr><td>Cutoff, rates</td><td>±10</td><td>±7</td><td>±4</td></tr>
+      <tr><td>Times</td><td>±12</td><td>±8</td><td>±5</td></tr>
+      <tr><td>Fine tune</td><td>±10 cents</td><td>±6 cents</td><td>±3 cents</td></tr>
+      <tr><td>Result screen</td><td>which control, which way</td><td>which control, which way</td><td>which control only</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="lessons">The lessons</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Lesson</th><th>Sounds</th><th>You can change</th></tr></thead>
+    <tbody>
+      <tr><td>1 Waveforms</td><td>Pure tone, Hollow, Buzzy, Soft flute</td><td>Oscillator 1 wave</td></tr>
+      <tr><td>2 Pitch</td><td>Up an octave, Down an octave, A fifth up, Low fourth</td><td>Octave, semitone</td></tr>
+      <tr><td>3 Filter cutoff</td><td>Muffled, Warm, Woody, Bright, Dark triangle</td><td>Wave, cutoff</td></tr>
+      <tr><td>4 Resonance</td><td>Nasal, Vowel, Whistle, Edge</td><td>Cutoff, resonance</td></tr>
+      <tr><td>5 Filter types</td><td>Gentle low-pass, Thin, Telephone, Steep, Fizz</td><td>Filter type, cutoff</td></tr>
+      <tr><td>6 Amp envelope</td><td>Organ, Pluck, Pad, Piano-ish, Swell</td><td>Attack, decay, sustain, release</td></tr>
+      <tr><td>7 Filter envelope</td><td>Blip, Brassy, Snap, Slow sweep, Closing</td><td>Cutoff, envelope amount, env 2 decay and sustain</td></tr>
+      <tr><td>8 Two oscillators</td><td>Octave layer, Power fifth, Thick, Sine underneath, Detuned squares</td><td>Osc 2 wave, octave, semitone, fine, level</td></tr>
+      <tr><td>9 Pulse width</td><td>Thin pulse, Nasal reed, Classic PWM, Fast shimmer</td><td>Pulse width, LFO rate and amount</td></tr>
+      <tr><td>10 LFO</td><td>Vibrato, Tremolo, Wobble, Siren, Random steps</td><td>LFO wave, rate, destination, amount</td></tr>
+      <tr><td>11 Sub and noise</td><td>Deep, Deeper, Breathy, Airy bass</td><td>Sub level and octave, noise level and colour</td></tr>
+      <tr><td>12 Unison</td><td>Chorused, Supersaw, Subtle, Huge</td><td>Voices, detune, blend</td></tr>
+      <tr><td>13 Two filters</td><td>Split, Band in series, Twin peaks, Dark and bright</td><td>Routing, filter 2 type and cutoff</td></tr>
+      <tr><td>14 Glide and mono</td><td>Slide lead, Legato slide, Slow slide, Poly glide</td><td>Voice mode, glide</td></tr>
+      <tr><td>15 Effects</td><td>Wide chorus, Slapback, Echoes, Dreamy</td><td>Chorus mix, delay mix, time, feedback</td></tr>
+      <tr><td>16 Classic patches</td><td>Acid bass, Supersaw lead, Brass, Warm pad, Plucky square</td><td>Everything from the course</td></tr>
+    </tbody>
+  </table></div>
+  <p>Each lesson's intro screen explains the idea in a few lines before you start.</p>
+
+  <h2 id="free">Free play</h2>
+  <p>At the bottom of the lesson map. Every control is open and there's no target: SEL, SAVE and REC have nothing to compare, check or hint. Use it to explore, or to rebuild a sound you've heard elsewhere.</p>
+  <figure><img src="media/screens/free-play.png" width="480" height="480" alt="Free play edit screen."><img src="media/screens/mod-matrix.png" width="480" height="480" alt="Mod matrix page."></figure>
+
+  <h2 id="settings">Settings</h2>
+  <p>Press <b>GLO</b> to open settings, and again to close them.</p>
+  <ul>
+    <li><b>KNOB 1, Difficulty:</b> Easy, Normal or Hard (see <a href="#judging">tolerances</a>).</li>
+    <li><b>KNOB 2, Unlock all lessons:</b> play any lesson without finishing the ones before it.</li>
+    <li><b>Hold REC for 3 seconds:</b> reset all progress.</li>
+    <li><b>KNOB 3, Audio:</b> leave on <b>NORMAL</b>. NO NOTES and TEST TONE are for diagnosing audio problems.</li>
+    <li><b>KNOB 4:</b> a float fault test, for developers. It may restart the FM-1; that's expected.</li>
+  </ul>
+  <p>The screen also shows the version, how many sounds you've matched, and a line like <code>IRQ 12% OVR 0 UNDER 0</code>: how hard the audio is working. If <b>CPU GUARD: FEWER VOICES</b> appears, a patch was too heavy, and EAR TRAINING has reduced the voice count to keep the sound clean.</p>
+  <figure><img src="media/screens/settings.png" width="480" height="480" alt="Settings screen."></figure>
+
+  <h2 id="controls">Controls at a glance</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Control</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>MASTER</td><td>Volume</td></tr>
+      <tr><td>ALGORITHM</td><td>Lesson; in a sound, back to the lesson map</td></tr>
+      <tr><td>PRESETS</td><td>Previous or next sound</td></tr>
+      <tr><td>SELECT</td><td>Pages in the current group; on the map, the lesson</td></tr>
+      <tr><td>KNOB 1–4</td><td>The four controls along the bottom of the screen</td></tr>
+      <tr><td>EDIT</td><td>Oscillator pages; press again for filters</td></tr>
+      <tr><td>ENV · LFO · FX</td><td>Envelope pages · LFO and mod matrix pages · effects</td></tr>
+      <tr><td>SEL</td><td>Switch between the target and your sound; stops the phrase</td></tr>
+      <tr><td>SAVE (hold)</td><td>Check your match</td></tr>
+      <tr><td>REC</td><td>Hint (up to three)</td></tr>
+      <tr><td>PLAY/STOP</td><td>Start a sound from the map; loop or stop the test phrase; after a match, next sound now</td></tr>
+      <tr><td>SEQ</td><td>Change the test phrase</td></tr>
+      <tr><td>HOME</td><td>Lesson map</td></tr>
+      <tr><td>GLO</td><td>Settings</td></tr>
+      <tr><td>OCT− · OCT+</td><td>Keyboard octave; both together reset</td></tr>
+      <tr><td>ARP</td><td>Not used</td></tr>
+      <tr><td>Keys</td><td>Play the selected sound</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="synth">The synth</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Section</th><th>What it has</th></tr></thead>
+    <tbody>
+      <tr><td>Oscillators</td><td>Two: sine, triangle, saw, square with pulse width. Octave, semitone, fine, level; hard sync on oscillator 2</td></tr>
+      <tr><td>Sub and noise</td><td>Sub one or two octaves below oscillator 1 (square or sine); noise with colour</td></tr>
+      <tr><td>Routing</td><td>Each oscillator, the sub and noise go to filter 1, filter 2 or both. Filters in parallel (with balance) or series</td></tr>
+      <tr><td>Filters</td><td>Two: LP12, LP24, band-pass, high-pass. Cutoff, resonance, drive, envelope amount, key tracking</td></tr>
+      <tr><td>Envelopes</td><td>Amp ADSR with velocity, and a second ADSR (env 2) for the filters or the mod matrix</td></tr>
+      <tr><td>LFOs</td><td>Two: sine, triangle, saw, square, sample &amp; hold. Rate, retrigger, fade-in</td></tr>
+      <tr><td>Mod matrix</td><td>8 slots. Sources: LFO 1/2, env 2, amp env, velocity, key, mod wheel, random. Destinations: pitch (both or each oscillator), pulse widths, levels, cutoffs, resonances, LFO rates, amp, pan, unison detune</td></tr>
+      <tr><td>Unison</td><td>Up to 7 voices with detune, blend and stereo spread</td></tr>
+      <tr><td>Voice</td><td>Poly, mono or legato; glide</td></tr>
+      <tr><td>Effects</td><td>Chorus (mix, rate, depth) and delay (mix, time up to 370 ms, feedback)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="midi">MIDI</h2>
+  <p>Notes, the mod wheel (CC 1) and pitch bend on any channel play the selected sound over USB MIDI.</p>
+
+  <h2 id="emulator">The emulator</h2>
+  <p>The <a href="emulator/">emulator</a> runs the same code in your browser. Click <b>Power on</b> to start audio. Scroll or drag a dial, or use its arrows; click the buttons and keys. Progress is kept in your browser.</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Key</th><th>Does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>A</kbd>–<kbd>;</kbd>, <kbd>W</kbd>–<kbd>[</kbd></td><td>Play notes</td></tr>
+      <tr><td><kbd>Space</kbd></td><td>PLAY/STOP</td></tr>
+      <tr><td><kbd>B</kbd></td><td>SEL: target or yours</td></tr>
+      <tr><td><kbd>Enter</kbd> (hold)</td><td>Check</td></tr>
+      <tr><td><kbd>H</kbd></td><td>Hint</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Lesson map</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="install">Installing and going back</h2>
+  <p>You need a desktop computer with Chrome or Edge (they support Web MIDI), and a USB data cable.</p>
+  <ol>
+    <li>Back up your projects, voices and samples with M-VAVE's tools.</li>
+    <li>From the <a href="https://github.com/saeen007/EAR-Training/releases/latest">latest release</a>, download <code>ear-training-updater.html</code>.</li>
+    <li>Plug in the FM-1, switch it on, open the file in Chrome or Edge, and allow MIDI with SysEx when asked.</li>
+    <li>Install. Keep the cable in until the FM-1 restarts into EAR TRAINING. The screen goes blank while it updates; that's normal.</li>
+  </ol>
+  <p><b>To go back</b> to M-VAVE's groovebox, open the same updater page and choose the original V15 firmware. The release also includes <code>ear-training.fwsc</code>, the firmware package on its own, for other FM-1 installers.</p>
+  <p>Your EAR TRAINING progress uses two small sectors at the top of the FM-1's sample area, so back up your samples before installing.</p>
+
+  <h2 id="recovery">Recovery</h2>
+  <p>A blank screen with "waiting for device" means the FM-1 is in its update loader. Leave it on, reload the updater page and connect again. On Linux, Chrome sometimes needs a page reload to see the device again.</p>
+  <p>If the screen stays black after switching off and on, the FM-1's chip has a built-in boot mode: hold <b>OCT−</b>, <b>OCT+</b> and <b>HOME</b> for 5 seconds, then switch on while holding <b>OCT−</b>. It shows up on USB as <code>WL82 UBOOT1.00</code>, and the community <a href="https://github.com/Quixotic7/MvaveFM1Unbricker">MvaveFM1Unbricker</a> can restore M-VAVE's V15 from there.</p>
+
+  <h2 id="trouble">Troubleshooting</h2>
+  <ul>
+    <li><b>No sound:</b> turn up MASTER. In settings, check that KNOB 3 says NORMAL.</li>
+    <li><b>"Finish the lesson before it":</b> match every sound in the previous lesson, or turn on Unlock all lessons in settings.</li>
+    <li><b>Chrome sees no MIDI ports:</b> close any other app using the FM-1's MIDI port, use a data cable (not charge-only), and reload the page.</li>
+    <li><b>Sound breaks up:</b> check the <code>UNDER</code> count in settings while playing, and report it in an <a href="https://github.com/saeen007/EAR-Training/issues">issue</a> with the lesson and sound.</li>
+    <li><b>Found a bug?</b> Open an <a href="https://github.com/saeen007/EAR-Training/issues">issue</a> and include the version from the settings screen.</li>
+  </ul>
+</article>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>EAR TRAINING <span data-version>V22</span> · GPL-3.0 with the FM1 SDK linking exception · Not affiliated with M-VAVE</span>
+    <span><a href="./">Home</a> · <a href="changelog.html">Changelog</a> · <a href="https://github.com/saeen007/EAR-Training">Source</a></span>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,5 +1,8 @@
 # EAR TRAINING: learn synthesis by ear on the M-VAVE FM-1
 
+**Website, manual, video and in-browser emulator: https://saeen007.github.io/EAR-Training/**
+· [Download](https://github.com/saeen007/EAR-Training/releases/latest) · [Changelog](CHANGELOG.md)
+
 (Code name TIMBRE: the source lives in `app/timbre/` and uses the `tb_` prefix.)
 
 EAR TRAINING is custom firmware for the FM-1. It plays you a target sound, and you
@@ -162,7 +165,8 @@ image, and the same package format. The packager is a Python port of
 You need: Linux x86-64, Python 3, curl, and JieLi's Linux toolchain.
 
 ```sh
-cd ear-training-fm1
+git clone https://github.com/saeen007/EAR-Training.git
+cd EAR-Training
 linux/get_toolchain.sh            # once: JieLi PI32v2 clang into ~/.jieli/toolchain
 host/run_tests.sh                 # optional: desktop tests (needs gcc)
 linux/build.py --updater          # build
@@ -223,6 +227,21 @@ first. Returning to stock V15 uses M-VAVE's updater.
   runs a float fault test with flash checkpoints, so after a reset the lesson
   map shows which kind of float fault the chip can't take.
 
+## Website and releases
+
+The website lives in `docs/` and is served by GitHub Pages (branch `main`,
+folder `/docs`). For a new version:
+
+1. Bump `FM1_RELEASE_VERSION` and `FM1_UPDATE_PRODUCT` in `app/version.h` and
+   add an entry at the top of `CHANGELOG.md`.
+2. `python3 tools/build_site.py`: rebuilds the emulator into `docs/emulator/`,
+   renders `docs/changelog.html` and stamps the version into every page.
+3. If the screens or controls changed, `sh tools/video/make_video.sh` re-records
+   the how-to video from the real firmware code (needs ffmpeg, Pillow and the
+   Inter font).
+4. Build the firmware and attach `build/ear-training.fwsc` and
+   `build/ear-training-updater.html` to a GitHub release named after the version.
+
 ## License
 
 The app code is GPL-3.0 with the linking exception, like M-VAVE's FM1 Open
@@ -247,9 +266,13 @@ app/timbre/keep_sdk.c   keeps SDK functions the linker needs
 app/board/audio.c       hook: renders EAR TRAINING instead of the stock engine
 app/audio_output.c      hook: MASTER level
 app/midi_router.c       hook: MIDI in plays EAR TRAINING
-app/version.h           V21, product FM-1_8710021
+app/version.h           V22, product FM-1_8710022
 linux/                  Linux build: build.py, fm1_package.py (port of Package.cs), get_toolchain.sh, debug-bundle.sh
 host/                   desktop tests (engine, curriculum, scripted UI with screenshots)
 sim/                    browser simulator: the same code compiled to WebAssembly
+docs/                   the website (GitHub Pages): home, manual, changelog, emulator, video
+tools/build_site.py     rebuilds the emulator and changelog page, stamps the version
+tools/video/            records and renders the how-to video from the firmware code
+CHANGELOG.md            every version
 ```
 
