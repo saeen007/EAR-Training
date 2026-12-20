@@ -81,6 +81,13 @@ def check_inputs():
     p = re.search(r'(?m)^#define FM1_UPDATE_PRODUCT "(FM-1_8[0-9]{6})"\s*$', version)
     if not p:
         die("set a compatible FM1_UPDATE_PRODUCT in app/version.h")
+    v = re.search(r'(?m)^#define EAR_TRAINING_VERSION "([0-9])\.([0-9])\.([0-9])"\s*$', version)
+    if not v:
+        die('set EAR_TRAINING_VERSION "MAJOR.MINOR.PATCH" (each 0-9) in app/version.h')
+    digits = "".join(v.groups())
+    if m.group(1) != "V" + digits or p.group(1) != "FM-1_871" + digits + "0":
+        die(f"app/version.h: for {'.'.join(v.groups())}, FM1_RELEASE_VERSION must be \"V{digits}\" "
+            f"and FM1_UPDATE_PRODUCT \"FM-1_871{digits}0\"")
     manifest = json.loads((SDK / "manifest.json").read_text(encoding="utf-8"))
     if manifest.get("abi") != 131072:
         die("this application requires the matching 128-frame SDK")
@@ -223,7 +230,8 @@ def main():
     gold = pick(top, bin_dir, ["LLVMgold.so"], "LTO plugin")
     nm = pick(top, bin_dir, ["llvm-nm", "nm"], "nm")
     objcopy = pick(top, bin_dir, ["llvm-objcopy", "objcopy"], "objcopy")
-    print(f"Build EAR TRAINING {release} ({product}) with {clang}")
+    shown = re.search(r'EAR_TRAINING_VERSION "([^"]+)"', (ROOT / "app" / "version.h").read_text()).group(1)
+    print(f"Build EAR TRAINING V{shown} (SDK {release}, {product}) with {clang}")
     ver = subprocess.run([str(clang), "--version"], text=True, capture_output=True).stdout.splitlines()
     print("  " + (ver[0] if ver else "clang (version unknown)"))
 

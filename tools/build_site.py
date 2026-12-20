@@ -17,9 +17,9 @@ DOCS = ROOT / "docs"
 
 
 def version():
-    m = re.search(r'FM1_RELEASE_VERSION\s+"([^"]+)"', (ROOT / "app" / "version.h").read_text())
-    if not m: sys.exit("no FM1_RELEASE_VERSION in app/version.h")
-    return m.group(1)
+    m = re.search(r'EAR_TRAINING_VERSION\s+"([^"]+)"', (ROOT / "app" / "version.h").read_text())
+    if not m: sys.exit("no EAR_TRAINING_VERSION in app/version.h")
+    return "V" + m.group(1)
 
 
 def stamp(path, ver):
@@ -45,6 +45,8 @@ def changelog_html(md):
         if items: out.append("<ul>" + "".join("<li>" + inline(i) + "</li>" for i in items) + "</ul>"); items.clear()
     for line in md.splitlines():
         if line.startswith("# "): flush(); continue          # page has its own title
+        if line.startswith("### "):
+            flush(); out.append(f"<h3>{inline(line[4:].strip())}</h3>"); continue
         if line.startswith("## "):
             flush(); title = line[3:].strip()
             anchor = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")

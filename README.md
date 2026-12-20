@@ -232,15 +232,17 @@ first. Returning to stock V15 uses M-VAVE's updater.
 The website lives in `docs/` and is served by GitHub Pages (branch `main`,
 folder `/docs`). For a new version:
 
-1. Bump `FM1_RELEASE_VERSION` and `FM1_UPDATE_PRODUCT` in `app/version.h` and
-   add an entry at the top of `CHANGELOG.md`.
+1. Bump `EAR_TRAINING_VERSION` in `app/version.h` (PATCH for fixes, MINOR for
+   features, MAJOR for big changes), set the two SDK fields under it to match
+   (1.2.3 → `V123` and `FM-1_8711230`; `build.py` checks them), and add an
+   entry at the top of `CHANGELOG.md`.
 2. `python3 tools/build_site.py`: rebuilds the emulator into `docs/emulator/`,
    renders `docs/changelog.html` and stamps the version into every page.
 3. If the screens or controls changed, `sh tools/video/make_video.sh` re-records
    the how-to video from the real firmware code (needs ffmpeg, Pillow and the
    Inter font).
 4. Build the firmware and attach `build/ear-training.fwsc` and
-   `build/ear-training-updater.html` to a GitHub release named after the version.
+   `build/ear-training-updater.html` to a GitHub release tagged `v1.2.3`.
 
 ## License
 
@@ -266,7 +268,7 @@ app/timbre/keep_sdk.c   keeps SDK functions the linker needs
 app/board/audio.c       hook: renders EAR TRAINING instead of the stock engine
 app/audio_output.c      hook: MASTER level
 app/midi_router.c       hook: MIDI in plays EAR TRAINING
-app/version.h           V22, product FM-1_8710022
+app/version.h           version 1.0.0 (SDK fields V100, FM-1_8711000)
 linux/                  Linux build: build.py, fm1_package.py (port of Package.cs), get_toolchain.sh, debug-bundle.sh
 host/                   desktop tests (engine, curriculum, scripted UI with screenshots)
 sim/                    browser simulator: the same code compiled to WebAssembly

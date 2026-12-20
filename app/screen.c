@@ -508,7 +508,7 @@ static void draw_settings(void)
 {
     gfx_fill(0, 0, 240, 26, C_BAR);
     gfx_text(8, 10, "SETTINGS", 1, C_TEXT);
-    gfx_text_right(232, 10, "EAR TRAINING " FM1_RELEASE_VERSION, 1, C_DIM);   /* from version.h */
+    gfx_text_right(232, 10, "EAR TRAINING V" EAR_TRAINING_VERSION, 1, C_DIM);   /* from version.h */
     static const char *const diff[] = {"EASY", "NORMAL", "HARD"};
     gfx_text(10, 44, "KNOB 1  DIFFICULTY", 1, C_DIM);
     gfx_text(10, 58, diff[progress.difficulty], 2, C_CYAN);
@@ -531,9 +531,11 @@ static void draw_settings(void)
         o = s_cat(o, " UNDER "); s_num(o, tb_audio_underruns());
         gfx_text(10, 178, t, 1, C_DIM);
     }
-    o = t; o = s_cat(o, "LAST RUN: CHECKPOINT "); o = s_num(o, tb_crumb_last());
-    o = s_cat(o, " BLOCKS "); s_num(o, tb_crumb_blocks());
-    gfx_text(10, 188, t, 1, tb_crumb_last() ? C_AMBER : C_DIM);
+    if (tb_crumb_last()) {   /* only after the KNOB 4 fault test reset the FM-1 */
+        o = t; o = s_cat(o, "LAST RUN: CHECKPOINT "); o = s_num(o, tb_crumb_last());
+        o = s_cat(o, " BLOCKS "); s_num(o, tb_crumb_blocks());
+        gfx_text(10, 188, t, 1, C_AMBER);
+    }
     o = t;
     unsigned done = 0, all = 0;
     for (unsigned l = 0; l < tb_lesson_count(); ++l) { done += passed(l); all += tb_lesson(l)->count; }
@@ -612,6 +614,7 @@ static void draw_boot(void)
     unsigned ft2 = ramp256(t, 1650, 350), ft3 = ramp256(t, 2000, 300);
     if (ft2) gfx_text_center(120, 112, "TRAINING", 3, mix565(C_BACK, C_AMBER, ft2));
     if (ft3) gfx_text_center(120, 150, "LEARN SYNTHESIS BY LISTENING", 1, mix565(C_BACK, C_DIM, ft3));
+    if (ft3) gfx_text_center(120, 166, "V" EAR_TRAINING_VERSION, 1, mix565(C_BACK, C_FAINT, ft3));
 }
 static void draw(void)
 {

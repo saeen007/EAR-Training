@@ -15,7 +15,7 @@
 <nav class="nav" aria-label="Site">
   <div class="nav-in">
     <a class="brand" href="./"><span class="dot" aria-hidden="true"></span>EAR TRAINING</a>
-    <span class="ver" data-version>V22</span>
+    <span class="ver" data-version>V1.0.0</span>
     <div class="nav-links">
       <a href="./#watch">Watch</a>
       <a href="emulator/">Try it</a>
@@ -31,34 +31,37 @@
 <p class="kicker">Changelog</p>
 <h1 style="font-size:clamp(36px,5vw,54px)">What changed</h1>
 <p class="lead">Every version, newest first. The FM-1 shows its version on the settings screen (GLO).</p>
-<h2 id="v22-2026-12-20">V22 (2026-12-20)</h2>
-<ul><li>Website on GitHub Pages (<code>docs/</code>): overview, full manual, how-to video and the browser emulator, rebuilt from this version's code.</li><li>This changelog.</li><li><code>fmhub.json</code> for the Firmware Hub: verification code, description, links to the emulator, Free play editor, cheat sheet and video, card image and colour.</li><li>The emulator opens straight into Free play with <code>?mode=free</code> (the <code>editor</code> link in <code>fmhub.json</code>).</li><li>One-page cheat sheet (<code>docs/cheatsheet.pdf</code>, from <code>tools/cheatsheet.html</code>) and a 1200×630 card image (<code>docs/card.png</code>, from <code>tools/make_card.py</code>).</li><li><code>tools/build_site.py</code> rebuilds the emulator and stamps the version from <code>app/version.h</code> into the site, so they stay in step.</li><li>Firmware: unchanged from V21 apart from the version number.</li></ul>
-<h2 id="v21-2026-12-20">V21 (2026-12-20)</h2>
-<ul><li>Fits in flash again: V20 was 783 bytes over the FM-1's limit.</li><li>Removed the crash-hunt test modes (S1–S6) and the self test's maths checks. GLO's KNOB 3 keeps NORMAL / NO NOTES / TEST TONE; KNOB 4 keeps the float fault test.</li><li>Filter setup and envelope code are shared instead of copied at every call.</li><li>Rendered test sounds are bit-identical to V20.</li></ul>
-<h2 id="v20-2026-12-20">V20 (2026-12-20)</h2>
+<h2 id="v1-0-0-2026-12-20">V1.0.0 (2026-12-20)</h2>
+<p>First release.</p>
+<ul><li>Sound-matching trainer for the M-VAVE FM-1: hear a target, rebuild it with the knobs, hold SAVE to check. 16 lessons and 71 sounds, three difficulty levels, up to three hints per sound, stars, progress saved in flash, and Free play with every control open.</li><li>Synth: two oscillators (sine, triangle, saw, square with pulse width, hard sync), sub and noise, two filters with per-source routing in parallel or series, two envelopes, two LFOs, an 8-slot mod matrix, unison up to 7 voices, glide, poly/mono/legato, chorus and delay.</li><li>Matching judges what you can hear: pitch as one total (OCT +1 = SEMI +12), oscillator swaps and mod slot order don't matter.</li><li>A new sound previews its target once; the next sound loads by itself after a match. Startup animation.</li><li>Website with a manual, how-to video, cheat sheet and a browser emulator (<code>?mode=free</code> opens Free play); <code>fmhub.json</code> for the Firmware Hub.</li><li>Linux build (<code>linux/build.py</code>) alongside M-VAVE's Windows build.</li></ul>
+<h2 id="development-builds-before-the-first-release">Development builds (before the first release)</h2>
+<p>These are the 22 builds made while bringing EAR TRAINING up on the FM-1. They showed as V01–V22 on the device.</p>
+<h3>Build 21</h3>
+<ul><li>Fits in flash again: build 20 was 783 bytes over the FM-1's limit.</li><li>Removed the crash-hunt test modes (S1–S6) and the self test's maths checks. GLO's KNOB 3 keeps NORMAL / NO NOTES / TEST TONE; KNOB 4 keeps the float fault test.</li><li>Filter setup and envelope code are shared instead of copied at every call.</li><li>Rendered test sounds are bit-identical to build 20.</li></ul>
+<h3>Build 20</h3>
 <ul><li>Startup animation: an oscilloscope trace sweeps through sine, triangle, saw and square, then EAR / TRAINING drop in. Any control skips it.</li></ul>
-<h2 id="v19-2026-12-20">V19 (2026-12-20)</h2>
+<h3>Build 19</h3>
 <ul><li>Renamed from TIMBRE to EAR TRAINING: boot screen, GLO version line, build outputs (<code>ear-training.fwsc</code>, <code>ear-training-updater.html</code>), README.</li><li>Code published at github.com/saeen007/EAR-Training.</li></ul>
-<h2 id="v18-2026-12-20">V18 (2026-12-20)</h2>
+<h3>Build 18</h3>
 <ul><li>A new sound plays its target phrase once as a preview instead of looping. SEL or any key stops the phrase; PLAY still loops it.</li><li>Fixed: stopping the phrase could cut off a key you had just pressed on the same note.</li></ul>
-<h2 id="v17-2026-12-20">V17 (2026-12-20)</h2>
-<ul><li>Fixed: distorted, breaking-up audio for the first few seconds of play. Debug checkpoints from V09 were writing to flash after every audio block.</li></ul>
-<h2 id="v16-2026-12-20">V16 (2026-12-20)</h2>
+<h3>Build 17</h3>
+<ul><li>Fixed: distorted, breaking-up audio for the first few seconds of play. Debug checkpoints from build 9 were writing to flash after every audio block.</li></ul>
+<h3>Build 16</h3>
 <ul><li>Pitch is judged as one total (octave, semitone and fine tune), so OCT +1 and SEMI +12 both match an octave up.</li><li>Hints name OCTAVE, SEMI or FINE by the size of the gap.</li></ul>
-<h2 id="v15-2026-12-20">V15 (2026-12-20)</h2>
+<h3>Build 15</h3>
 <ul><li>After a match, the next unmatched sound loads by itself after 2.5 s (4 s at the end of a lesson). PLAY goes straight away; SEL stays to compare.</li></ul>
-<h2 id="v14-2026-12-20">V14 (2026-12-20)</h2>
+<h3>Build 14</h3>
 <ul><li><b>First version that plays on the FM-1.</b> The FM-1 resets on a float division by zero, and the compiler had computed <code>1 / (voices - 1)</code> before checking that unison was on. TIMBRE now never divides by a variable (<code>tb_recip</code> multiplies instead), and the build stops if a division creeps in.</li></ul>
-<h2 id="v09-v13-2026-12-20-finding-the-crash">V09 – V13 (2026-12-20): finding the crash</h2>
-<ul><li>V13: split the failing line apart (found the division by zero).</li><li>V12: built the unison loop up one piece at a time.</li><li>V11: float self test on GLO, KNOB 4.</li><li>V10: guarded the unison divisor; desktop tests now trap on division by zero.</li><li>V09: flash checkpoints show the last step reached after a reset.</li></ul>
-<h2 id="v05-v08-2026-12-20-hardware-bring-up">V05 – V08 (2026-12-20): hardware bring-up</h2>
-<ul><li>V08: no float <code>==</code> / <code>!=</code>; the build lists the compiler runtime helpers used.</li><li>V07: split the S4 test stage into five.</li><li>V06: removed implicit bool-to-float conversions.</li><li>V05: int/float conversion without conversion instructions; audio test modes on GLO, KNOB 3; fixed a link failure in V03–V04.</li></ul>
-<h2 id="v01-v04-2026-12-20-first-builds">V01 – V04 (2026-12-20): first builds</h2>
-<ul><li>V04: stage diagnostics. V03: 32-byte alignment and compiler settings. (Neither linked; see V05.)</li><li>V02: synth moved out of the audio interrupt into the control task, with a render-ahead buffer; the stock engine runs in the interrupt as before, so updates keep working.</li><li>V01: first version: 2-oscillator synth, 16 lessons and 71 sounds, matcher, hints, progress in flash, Linux build.</li></ul>
+<h3>Builds 9–13: finding the crash</h3>
+<ul><li>build 13: split the failing line apart (found the division by zero).</li><li>build 12: built the unison loop up one piece at a time.</li><li>build 11: float self test on GLO, KNOB 4.</li><li>build 10: guarded the unison divisor; desktop tests now trap on division by zero.</li><li>build 9: flash checkpoints show the last step reached after a reset.</li></ul>
+<h3>Builds 5–8: hardware bring-up</h3>
+<ul><li>build 8: no float <code>==</code> / <code>!=</code>; the build lists the compiler runtime helpers used.</li><li>build 7: split the S4 test stage into five.</li><li>build 6: removed implicit bool-to-float conversions.</li><li>build 5: int/float conversion without conversion instructions; audio test modes on GLO, KNOB 3; fixed a link failure in build 3–build 4.</li></ul>
+<h3>Builds 1–4: first builds</h3>
+<ul><li>build 4: stage diagnostics. build 3: 32-byte alignment and compiler settings. (Neither linked; see build 5.)</li><li>build 2: synth moved out of the audio interrupt into the control task, with a render-ahead buffer; the stock engine runs in the interrupt as before, so updates keep working.</li><li>build 1: first version: 2-oscillator synth, 16 lessons and 71 sounds, matcher, hints, progress in flash, Linux build.</li></ul>
 </div>
 <footer>
   <div class="wrap">
-    <span>EAR TRAINING <span data-version>V22</span> · GPL-3.0 with the FM1 SDK linking exception · Not affiliated with M-VAVE</span>
+    <span>EAR TRAINING <span data-version>V1.0.0</span> · GPL-3.0 with the FM1 SDK linking exception · Not affiliated with M-VAVE</span>
     <span><a href="./">Home</a> · <a href="cheatsheet.pdf">Cheat sheet</a> · <a href="changelog.html">Changelog</a> · <a href="https://github.com/saeen007/EAR-Training">Source</a></span>
   </div>
 </footer>

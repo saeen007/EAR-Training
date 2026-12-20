@@ -5,7 +5,7 @@
 set -e
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
 WORK=$(mktemp -d)
-VERSION=$(sed -n 's/.*FM1_RELEASE_VERSION "\(.*\)".*/\1/p' "$ROOT/app/version.h")
+VERSION=V$(sed -n 's/.*EAR_TRAINING_VERSION "\(.*\)".*/\1/p' "$ROOT/app/version.h")
 gcc -O2 -DFM1_HOST_TEST -I"$ROOT/sdk/include" -I"$ROOT/app" -I"$ROOT/app/timbre" \
     "$ROOT/tools/video/record.c" "$ROOT/host/fm1_stub.c" "$ROOT/app/screen.c" "$ROOT"/app/timbre/*.c -lm -o "$WORK/rec"
 (cd "$WORK" && ./rec)
