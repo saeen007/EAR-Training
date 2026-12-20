@@ -11,7 +11,7 @@ match earns up to three stars and moves you on. Sixteen lessons (71 sounds)
 build up from one waveform to full classic patches. Each lesson unlocks a few
 more controls.
 
-It is built on M-VAVE's official **FM1 Open** source + SDK (V14). Only the
+It is built on M-VAVE's official **FM1 Open** source + SDK (V14), [m-vave/fm1_open](https://github.com/m-vave/fm1_open). Only the
 screen, the synth engine and three small hooks are changed. The SDK's
 update, USB, Bluetooth and MIDI layers are untouched, so you can always flash
 back to stock.
@@ -19,6 +19,12 @@ back to stock.
 > Status: runs on FM-1 hardware (built with JieLi's Linux toolchain) since V14.
 > Still to tune on the device: CPU load, encoder feel and matching tolerances.
 > See "Hardware notes" below.
+
+**Projects, voices and samples:** EAR TRAINING does not read or play the
+FM-1's projects, voices or samples, its own or other firmwares'. It doesn't
+erase them either, except that its progress uses two 4 KB sectors at the top
+of the stock sample area, so back up your samples before installing.
+Its identity on the FM-1 is `FM-1_8710021`, the same for every version.
 
 ## How audio runs (V02)
 

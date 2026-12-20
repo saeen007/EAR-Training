@@ -26,6 +26,8 @@ First release.
 - Website with a manual, how-to video, cheat sheet and a browser emulator
   (`?mode=free` opens Free play); `fmhub.json` for the Firmware Hub.
 - Linux build (`linux/build.py`) alongside M-VAVE's Windows build.
+- Identity on the FM-1 and The Firmware Hub: `FM-1_8710021`, the same for
+  every version.
 
 ## Development builds (before the first release)
 

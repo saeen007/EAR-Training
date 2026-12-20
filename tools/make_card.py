@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Draw docs/card.png (1200x630), the preview card for listings such as the
-Firmware Hub: the FM-1 screen from the real firmware plus the title.
+"""Draw docs/media/social.png (1200x630), the website's link-preview image:
+the FM-1 screen from the real firmware plus the title. (The Firmware Hub card,
+docs/card.png, is a plain 240x240 capture of the startup screen.)
 Needs Pillow, the Inter font and host test screenshots (run host/run_tests.sh first)."""
 import pathlib
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -29,5 +30,5 @@ d.text((tx - 4, 286), "TRAINING", font=t, fill=AMBER)
 b = ImageFont.truetype(F + "Inter-Regular.otf", 25)
 d.text((tx, 408), "Hear a sound. Rebuild it with the knobs.", font=b, fill=DIM)
 d.text((tx, 446), "16 lessons · 71 sounds · try it in your browser", font=b, fill=DIM)
-im.save(ROOT / "docs/card.png", optimize=True)
-print("docs/card.png")
+im.save(ROOT / "docs/media/social.png", optimize=True)
+print("docs/media/social.png")

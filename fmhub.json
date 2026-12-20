@@ -7,9 +7,9 @@
   ],
   "play": "https://saeen007.github.io/EAR-Training/emulator/",
   "editor": "https://saeen007.github.io/EAR-Training/emulator/?mode=free",
+  "video": "https://raw.githubusercontent.com/saeen007/EAR-Training/main/docs/media/how-to.mp4",
   "cheat": "https://saeen007.github.io/EAR-Training/cheatsheet.pdf",
-  "video": "https://saeen007.github.io/EAR-Training/#watch",
   "image": "docs/card.png",
   "color": "#F2A33A",
-  "sounds": "own"
+  "sounds": "licensed: M-VAVE FM1 Open SDK (V15 DX7 factory bank and stock V15 firmware), Apache-2.0; EAR TRAINING's own sounds are all synthesised"
 }

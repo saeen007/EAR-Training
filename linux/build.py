@@ -85,9 +85,10 @@ def check_inputs():
     if not v:
         die('set EAR_TRAINING_VERSION "MAJOR.MINOR.PATCH" (each 0-9) in app/version.h')
     digits = "".join(v.groups())
-    if m.group(1) != "V" + digits or p.group(1) != "FM-1_871" + digits + "0":
-        die(f"app/version.h: for {'.'.join(v.groups())}, FM1_RELEASE_VERSION must be \"V{digits}\" "
-            f"and FM1_UPDATE_PRODUCT \"FM-1_871{digits}0\"")
+    if m.group(1) != "V" + digits:
+        die(f"app/version.h: for {'.'.join(v.groups())}, FM1_RELEASE_VERSION must be \"V{digits}\"")
+    if p.group(1) != "FM-1_8710021":
+        die("app/version.h: FM1_UPDATE_PRODUCT is EAR TRAINING's fixed identity, FM-1_8710021")
     manifest = json.loads((SDK / "manifest.json").read_text(encoding="utf-8"))
     if manifest.get("abi") != 131072:
         die("this application requires the matching 128-frame SDK")

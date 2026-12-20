@@ -8,11 +8,11 @@
  * Each part is 0-9, because the SDK fields below are digits only. */
 #define EAR_TRAINING_VERSION "1.0.0"
 
-/* The SDK's own fields, derived from the version above; linux/build.py
- * stops if they don't match. M-VAVE's build and updater need "V" + digits:
- *   FM1_RELEASE_VERSION  "V" + the three digits         1.0.0 -> "V100"
- *   FM1_UPDATE_PRODUCT   "FM-1_871" + the digits + "0"  1.0.0 -> "FM-1_8711000" */
+/* M-VAVE's build and updater need FM1_RELEASE_VERSION as "V" + digits, so it
+ * is derived from the version above: 1.2.3 -> "V123" (linux/build.py checks).
+ * FM1_UPDATE_PRODUCT is EAR TRAINING's identity on the FM-1 and on The
+ * Firmware Hub. It stays the same for every version: never change it. */
 #define FM1_RELEASE_VERSION "V100"
-#define FM1_UPDATE_PRODUCT "FM-1_8711000"
+#define FM1_UPDATE_PRODUCT "FM-1_8710021"
 
 #endif
