@@ -38,3 +38,7 @@ id_ed25519
 /host/asan
 /timbre-debug.tar.gz
 /ear-training-debug.tar.gz
+
+# Python caches
+__pycache__/
+*.pyc
