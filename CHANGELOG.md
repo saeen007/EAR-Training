@@ -9,7 +9,10 @@ Every version gets an entry here when it is made.
 - Website on GitHub Pages (`docs/`): overview, full manual, how-to video and
   the browser emulator, rebuilt from this version's code.
 - This changelog.
-- `fmhub.json` with the Firmware Hub verification code.
+- `fmhub.json` for the Firmware Hub: verification code, description, links
+  to the emulator and cheat sheet, card image and colour.
+- One-page cheat sheet (`docs/cheatsheet.pdf`, from `tools/cheatsheet.html`)
+  and a 1200×630 card image (`docs/card.png`, from `tools/make_card.py`).
 - `tools/build_site.py` rebuilds the emulator and stamps the version from
   `app/version.h` into the site, so they stay in step.
 - Firmware: unchanged from V21 apart from the version number.

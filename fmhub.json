@@ -1,3 +1,11 @@
 {
-  "verify": "hub-05259528"
+  "verify": "hub-05259528",
+  "what": "A sound-matching synth trainer: hear a target sound, rebuild it with the knobs and check your match. 16 lessons and 71 sounds, from single waveforms to classic patches.",
+  "author": "saeen007",
+  "kinds": ["synth"],
+  "play": "https://saeen007.github.io/EAR-Training/emulator/",
+  "cheat": "https://saeen007.github.io/EAR-Training/cheatsheet.pdf",
+  "image": "docs/card.png",
+  "color": "#F2A33A",
+  "sounds": "own"
 }

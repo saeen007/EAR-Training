@@ -59,7 +59,7 @@ def changelog_html(md):
 
 def main():
     ver = version()
-    for page in list(DOCS.glob("*.html")) + [ROOT / "sim" / "page.html"]:
+    for page in list(DOCS.glob("*.html")) + [ROOT / "sim" / "page.html", ROOT / "tools" / "cheatsheet.html"]:
         if page.name != "changelog.html": stamp(page, ver)
     # emulator
     subprocess.run(["sh", "build.sh"], cwd=ROOT / "sim", check=True)
@@ -78,7 +78,23 @@ def main():
             '<p class="lead">Every version, newest first. The FM-1 shows its version on the settings screen (GLO).</p>\n'
             + body + "\n</div>\n" + foot)
     (DOCS / "changelog.html").write_text(page)
-    print(f"Site built for {ver}: docs/ (emulator, changelog, version stamped)")
+    cheatsheet_pdf()
+    print(f"Site built for {ver}: docs/ (emulator, changelog, cheat sheet, version stamped)")
+
+
+def cheatsheet_pdf():
+    """Print tools/cheatsheet.html to docs/cheatsheet.pdf with headless Chrome (Playwright)."""
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        print("  cheat sheet: Playwright not installed, docs/cheatsheet.pdf left as it was"); return
+    with sync_playwright() as p:
+        chrome = shutil.which("google-chrome") or shutil.which("chromium")
+        b = p.chromium.launch(**({"executable_path": chrome} if chrome else {}))
+        pg = b.new_page()
+        pg.goto((ROOT / "tools" / "cheatsheet.html").as_uri())
+        pg.pdf(path=str(DOCS / "cheatsheet.pdf"), prefer_css_page_size=True, print_background=True)
+        b.close()
 
 
 if __name__ == "__main__":

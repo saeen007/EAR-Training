@@ -273,6 +273,9 @@ sim/                    browser simulator: the same code compiled to WebAssembly
 docs/                   the website (GitHub Pages): home, manual, changelog, emulator, video
 tools/build_site.py     rebuilds the emulator and changelog page, stamps the version
 tools/video/            records and renders the how-to video from the firmware code
+tools/cheatsheet.html   the one-page cheat sheet (printed to docs/cheatsheet.pdf by build_site.py)
+tools/make_card.py      the 1200x630 card image, docs/card.png
+fmhub.json              listing for the Firmware Hub
 CHANGELOG.md            every version
 ```
 

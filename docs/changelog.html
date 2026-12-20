@@ -32,7 +32,7 @@
 <h1 style="font-size:clamp(36px,5vw,54px)">What changed</h1>
 <p class="lead">Every version, newest first. The FM-1 shows its version on the settings screen (GLO).</p>
 <h2 id="v22-2026-12-20">V22 (2026-12-20)</h2>
-<ul><li>Website on GitHub Pages (<code>docs/</code>): overview, full manual, how-to video and the browser emulator, rebuilt from this version's code.</li><li>This changelog.</li><li><code>fmhub.json</code> with the Firmware Hub verification code.</li><li><code>tools/build_site.py</code> rebuilds the emulator and stamps the version from <code>app/version.h</code> into the site, so they stay in step.</li><li>Firmware: unchanged from V21 apart from the version number.</li></ul>
+<ul><li>Website on GitHub Pages (<code>docs/</code>): overview, full manual, how-to video and the browser emulator, rebuilt from this version's code.</li><li>This changelog.</li><li><code>fmhub.json</code> for the Firmware Hub: verification code, description, links to the emulator and cheat sheet, card image and colour.</li><li>One-page cheat sheet (<code>docs/cheatsheet.pdf</code>, from <code>tools/cheatsheet.html</code>) and a 1200×630 card image (<code>docs/card.png</code>, from <code>tools/make_card.py</code>).</li><li><code>tools/build_site.py</code> rebuilds the emulator and stamps the version from <code>app/version.h</code> into the site, so they stay in step.</li><li>Firmware: unchanged from V21 apart from the version number.</li></ul>
 <h2 id="v21-2026-12-20">V21 (2026-12-20)</h2>
 <ul><li>Fits in flash again: V20 was 783 bytes over the FM-1's limit.</li><li>Removed the crash-hunt test modes (S1–S6) and the self test's maths checks. GLO's KNOB 3 keeps NORMAL / NO NOTES / TEST TONE; KNOB 4 keeps the float fault test.</li><li>Filter setup and envelope code are shared instead of copied at every call.</li><li>Rendered test sounds are bit-identical to V20.</li></ul>
 <h2 id="v20-2026-12-20">V20 (2026-12-20)</h2>
@@ -59,7 +59,7 @@
 <footer>
   <div class="wrap">
     <span>EAR TRAINING <span data-version>V22</span> · GPL-3.0 with the FM1 SDK linking exception · Not affiliated with M-VAVE</span>
-    <span><a href="./">Home</a> · <a href="changelog.html">Changelog</a> · <a href="https://github.com/saeen007/EAR-Training">Source</a></span>
+    <span><a href="./">Home</a> · <a href="cheatsheet.pdf">Cheat sheet</a> · <a href="changelog.html">Changelog</a> · <a href="https://github.com/saeen007/EAR-Training">Source</a></span>
   </div>
 </footer>
 </body>

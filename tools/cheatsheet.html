@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EAR TRAINING cheat sheet</title>
+<style>
+@page { size: A4 landscape; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 10.5pt/1.38 Inter, sans-serif; color: #1c1c1e; }
+.page { width: 297mm; height: 210mm; padding: 11mm 13mm 9mm; display: flex; flex-direction: column; gap: 6mm; }
+header { display: flex; align-items: baseline; gap: 5mm; border-bottom: 2.5pt solid #f2a33a; padding-bottom: 3mm; }
+h1 { font: 700 24pt/1 "Inter Display", Inter, sans-serif; margin: 0; letter-spacing: -0.01em; }
+h1 span { color: #d9861a; }
+header p { margin: 0; color: #5d5b57; font-size: 11pt; }
+header .ver { margin-left: auto; font-weight: 600; color: #d9861a; }
+.cols { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 7mm; flex: 1; min-height: 0; }
+h2 { font: 700 11pt/1.2 "Inter Display", Inter, sans-serif; text-transform: uppercase; letter-spacing: 0.06em; color: #d9861a; margin: 0 0 2mm; }
+section + section { margin-top: 4.5mm; }
+table { width: 100%; border-collapse: collapse; }
+td { padding: 1.15mm 0; vertical-align: top; border-bottom: 0.5pt solid #e3e0da; }
+td:first-child { width: 31mm; font-weight: 700; padding-right: 3mm; white-space: nowrap; }
+.stars td:first-child { color: #d9861a; letter-spacing: 0.08em; }
+ol, ul { margin: 0; padding-left: 5mm; }
+li { margin: 0.9mm 0; }
+li::marker { color: #d9861a; font-weight: 700; }
+.tol td:first-child { width: 26mm; }
+.tol td { text-align: left; }
+.tip { background: #fbf3e6; border-left: 2pt solid #f2a33a; padding: 2mm 3mm; border-radius: 1.5mm; }
+footer { display: flex; justify-content: space-between; color: #8a8781; font-size: 9pt; border-top: 0.5pt solid #e3e0da; padding-top: 2mm; }
+b { font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <h1>EAR <span>TRAINING</span></h1>
+    <p>Cheat sheet · learn synthesis by ear on the M-VAVE FM-1</p>
+    <p class="ver" data-version>V22</p>
+  </header>
+  <div class="cols">
+    <div>
+      <section>
+        <h2>A round</h2>
+        <ol>
+          <li><b>ALGORITHM</b> picks a lesson, <b>PRESETS</b> a sound, <b>PLAY</b> starts it.</li>
+          <li>The <b>target</b> plays once. <b>SEL</b> switches target ↔ yours. Play the keys to compare.</li>
+          <li><b>KNOB 1–4</b> change your sound (only this lesson's controls).</li>
+          <li><b>Hold SAVE</b> to check. Not right? It shows how many controls match.</li>
+          <li>Stuck: <b>REC</b> for a hint (up to three, each stronger).</li>
+          <li>Matched: stars, then the next sound loads by itself. <b>PLAY</b> = now, <b>SEL</b> = stay.</li>
+        </ol>
+      </section>
+      <section>
+        <h2>Stars</h2>
+        <table class="stars">
+          <tr><td>★★★</td><td>1–2 tries, no hints</td></tr>
+          <tr><td>★★☆</td><td>up to 4 tries, 1 hint</td></tr>
+          <tr><td>★☆☆</td><td>anything else; your best result is kept</td></tr>
+        </table>
+      </section>
+      <section>
+        <p class="tip">Compare on the <b>same key</b>. A pitch target can be an octave or a fifth away from the key you press. Headphones help with the subtle lessons.</p>
+      </section>
+    </div>
+    <div>
+      <section>
+        <h2>Controls</h2>
+        <table>
+          <tr><td>SEL</td><td>Target ↔ yours; stops the phrase</td></tr>
+          <tr><td>SAVE (hold)</td><td>Check your match</td></tr>
+          <tr><td>REC</td><td>Hint 1 → 2 → 3</td></tr>
+          <tr><td>KNOB 1–4</td><td>The 4 controls at the bottom of the screen</td></tr>
+          <tr><td>SELECT</td><td>Next page in the group</td></tr>
+          <tr><td>EDIT</td><td>Oscillators; again for filters</td></tr>
+          <tr><td>ENV · LFO · FX</td><td>Envelopes · LFOs and mod matrix · effects</td></tr>
+          <tr><td>PLAY/STOP</td><td>Loop or stop the test phrase</td></tr>
+          <tr><td>SEQ</td><td>Phrase: held, short notes, melody, bass</td></tr>
+          <tr><td>PRESETS</td><td>Previous / next sound</td></tr>
+          <tr><td>ALGO · HOME</td><td>Lesson map</td></tr>
+          <tr><td>GLO</td><td>Settings</td></tr>
+          <tr><td>OCT− / OCT+</td><td>Keyboard octave; both = reset</td></tr>
+          <tr><td>MASTER</td><td>Volume</td></tr>
+        </table>
+      </section>
+    </div>
+    <div>
+      <section>
+        <h2>How it's judged</h2>
+        <ul>
+          <li>Only what you can <b>hear</b> counts (e.g. decay is ignored at full sustain).</li>
+          <li>Pitch is one total: <b>OCT +1 = SEMI +12</b>.</li>
+          <li>Swapping osc 1 and 2, or reordering mod slots, still matches.</li>
+        </ul>
+        <table class="tol" style="margin-top:2mm">
+          <tr><td></td><td><b>Easy</b></td><td><b>Normal</b></td><td><b>Hard</b></td></tr>
+          <tr><td>Levels</td><td>±14</td><td>±10</td><td>±6</td></tr>
+          <tr><td>Cutoff, rates</td><td>±10</td><td>±7</td><td>±4</td></tr>
+          <tr><td>Times</td><td>±12</td><td>±8</td><td>±5</td></tr>
+          <tr><td>Fine tune</td><td>±10¢</td><td>±6¢</td><td>±3¢</td></tr>
+        </table>
+      </section>
+      <section>
+        <h2>Settings (GLO)</h2>
+        <table>
+          <tr><td>KNOB 1</td><td>Difficulty</td></tr>
+          <tr><td>KNOB 2</td><td>Unlock all lessons</td></tr>
+          <tr><td>REC (hold 3 s)</td><td>Reset progress</td></tr>
+          <tr><td>KNOB 3</td><td>Audio: keep on NORMAL</td></tr>
+        </table>
+      </section>
+      <section>
+        <h2>Lessons</h2>
+        <p>1 Waveforms · 2 Pitch · 3 Cutoff · 4 Resonance · 5 Filter types · 6 Amp env · 7 Filter env · 8 Two oscs · 9 Pulse width · 10 LFO · 11 Sub &amp; noise · 12 Unison · 13 Two filters · 14 Glide &amp; mono · 15 Effects · 16 Classic patches · then Free play.</p>
+      </section>
+    </div>
+  </div>
+  <footer>
+    <span>Manual, emulator and video: saeen007.github.io/EAR-Training</span>
+    <span>Download: github.com/saeen007/EAR-Training/releases</span>
+  </footer>
+</div>
+</body>
+</html>
