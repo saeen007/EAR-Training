@@ -9,6 +9,7 @@ Every version gets an entry here when it is made.
 - Website on GitHub Pages (`docs/`): overview, full manual, how-to video and
   the browser emulator, rebuilt from this version's code.
 - This changelog.
+- `fmhub.json` with the Firmware Hub verification code.
 - `tools/build_site.py` rebuilds the emulator and stamps the version from
   `app/version.h` into the site, so they stay in step.
 - Firmware: unchanged from V21 apart from the version number.
