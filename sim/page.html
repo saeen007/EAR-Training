@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EAR TRAINING simulator</title>
+<meta name="claude:search" content="A browser simulator of EAR TRAINING, a sound-matching synthesis trainer firmware for the M-VAVE FM-1 pocket synth. You hear a target sound, turn the synth's knobs to recreate it, and hold SAVE to check the match. A dark FM-1 style panel with a working colour screen, encoders, buttons and a 27-key keyboard, running the real firmware code compiled to WebAssembly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f1012;--body:#1b1c1f;--edge:#2c2e33;--key:#2a2c30;--ink:#ece9e3;--dim:#9a978f;--amber:#f2a33a;--cyan:#5cc8e0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button{font:inherit;color:inherit}
+</style>
+</head>
+<body>
+<style>
+header{max-width:1240px;margin:0 auto;padding:22px 16px 6px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+h1{margin:0;font:700 34px/1.05 "Inter Tight",sans-serif}
+header p{margin:0;color:var(--dim);max-width:62ch}
+</style>
+<header>
+  <h1>EAR TRAINING on the FM-1</h1>
+  <p>Hear the target, turn the knobs until yours sounds the same, then hold SAVE to check. This is the real firmware, compiled for your browser.</p>
+</header>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:10px 16px 28px}
+.unit{background:var(--body);border:1px solid var(--edge);border-radius:22px;padding:22px;display:grid;grid-template-columns:minmax(0,250px) minmax(0,auto) minmax(0,1fr);gap:26px;align-items:start}
+.col{display:flex;flex-direction:column;gap:14px}
+.encs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.enc{display:flex;flex-direction:column;align-items:center;gap:3px;user-select:none;touch-action:none}
+.dial{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3a3d43,#24262a 70%);border:2px solid #44474e;position:relative;cursor:ns-resize}
+.dial::after{content:"";position:absolute;left:50%;top:6px;width:3px;height:16px;margin-left:-1.5px;background:var(--ink);border-radius:2px}
+.dial:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.nudge{display:flex;gap:4px}
+.nudge button{width:28px;height:24px;border-radius:6px;border:1px solid var(--edge);background:#222428;color:var(--dim);cursor:pointer;padding:0;line-height:1}
+.silk{font-size:11px;letter-spacing:.06em;color:#8d8a83}
+.fn{font:600 13px/1.2 "Inter Tight",sans-serif;color:var(--amber)}
+.screen{width:min(480px,86vw);aspect-ratio:1;border:8px solid #2a2c30;border-radius:14px;background:#000;display:block;image-rendering:pixelated}
+.btns{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.knobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.b{min-height:58px;border-radius:10px;border:1.5px solid #3a3d43;background:#26282c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;cursor:pointer;user-select:none;touch-action:none}
+.b.on{border-color:var(--amber);box-shadow:0 0 10px rgba(242,163,58,.45)}
+.b:active,.b.down{background:#33353a}
+.b:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.oct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.vol{display:flex;flex-direction:column;gap:4px}
+.vol input{width:100%;accent-color:var(--amber)}
+.keys{grid-column:1/-1;position:relative;height:118px;user-select:none;touch-action:none}
+.k{position:absolute;bottom:0;border-radius:0 0 7px 7px;cursor:pointer}
+.k.w{height:118px;background:#3a3d43;border:2px solid #2a2c30}
+.k.bk{height:70px;top:0;background:#1d1e21;border:2px solid #34363b;z-index:1}
+.k.lit{border-color:var(--amber);box-shadow:0 0 12px rgba(242,163,58,.5)}
+.k.down{background:#55585f}
+.k.bk.down{background:#3b3d42}
+@media(max-width:980px){.unit{grid-template-columns:minmax(0,1fr)}.screenbox{order:-1;justify-self:center}.encs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.power{position:fixed;inset:0;display:grid;place-items:center;background:rgba(10,11,12,.82);z-index:5}
+.power button{font:700 18px "Inter Tight",sans-serif;padding:16px 26px;border-radius:12px;border:0;background:var(--amber);color:#141416;cursor:pointer}
+.power p{color:var(--dim);text-align:center;margin:10px 0 0}
+.err{color:#f08a7a}
+</style>
+<div class="wrap">
+  <div class="unit" id="unit">
+    <div class="col">
+      <div class="vol"><span class="silk">MASTER</span><input id="master" type="range" min="0" max="1023" value="800" aria-label="Master volume"><span class="fn">Volume</span></div>
+      <div class="encs" id="leftEnc"></div>
+      <div class="oct" id="octs"></div>
+    </div>
+    <div class="screenbox"><canvas id="lcd" class="screen" width="240" height="240" aria-label="FM-1 screen"></canvas></div>
+    <div class="col">
+      <div class="knobs" id="rightEnc"></div>
+      <div class="btns" id="btns"></div>
+    </div>
+    <div class="keys" id="keys" aria-label="Keyboard"></div>
+  </div>
+</div>
+
+<style>
+.guide{max-width:1240px;margin:0 auto;padding:0 16px 40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.guide h2{margin:0 0 6px;font:600 18px/1.2 "Inter Tight",sans-serif}
+.guide p{margin:0;color:#c9c6bf}
+kbd{font:12px Inter,sans-serif;background:#26282c;border:1px solid #3a3d43;border-radius:5px;padding:1px 5px}
+@media(max-width:820px){.guide{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="guide">
+  <div><h2>Play a lesson</h2><p>On the lesson map, <b>PLAY/STOP</b> starts the highlighted sound. It plays the target first. Turn knobs 1–4 to change your sound, <b>SEL</b> to compare, and hold <b>SAVE</b> to check.</p></div>
+  <div><h2>Controls</h2><p>Scroll or drag a dial, or tap its arrows. <b>EDIT</b>, <b>ENV</b>, <b>LFO</b> and <b>FX</b> open those pages; <b>SELECT</b> steps through them. <b>REC</b> gives a hint, <b>SEQ</b> changes the test phrase, <b>GLO</b> opens settings.</p></div>
+  <div><h2>Keyboard shortcuts</h2><p>Keys <kbd>A</kbd>–<kbd>;</kbd> and <kbd>W</kbd>–<kbd>[</kbd> play notes. <kbd>Space</kbd> play/stop, <kbd>B</kbd> target/yours, hold <kbd>Enter</kbd> to check, <kbd>H</kbd> hint, <kbd>Esc</kbd> lesson map. Progress is kept in this browser.</p></div>
+</section>
+
+<div class="power" id="power"><div><button id="go">Power on</button><p>Starts audio. Use headphones for the subtle lessons.</p><p class="err" id="err"></p></div></div>
+
+<script id="wasm" type="application/octet-stream">__WASM_B64__</script>
+<script>
+{
+const BTN = [["OCT−","Octave down"],["OCT+","Octave up"],["FX","Effects"],["SEL","A / B"],["ENV","Envelopes"],["LFO","LFO / mod"],["EDIT","Osc / filter"],["GLO","Settings"],["HOME","Lesson map"],["SAVE","Hold: check"],["ARP","Unused"],["SEQ","Phrase"],["PLAY/STOP","Play phrase"],["REC","Hint"]];
+const LEFT = [["SELECT","Page",0],["PRESETS","Challenge",6],["ALGORITHM","Lesson",1]];
+const RIGHT = [["KNOB 1","",2],["KNOB 2","",3],["KNOB 3","",4],["KNOB 4","",5]];
+const SECTOR = 507904, SAVE_KEY = "timbre-sim-flash-v1";
+let ex = null, buttons = 0, keys = 0, mouseKeys = 0, latch = 0, keyLatch = 0, ctx = null, t0 = 0;
+const btnEls = [], keyEls = [];
+
+function encoder(parent, [silk, fn, idx]) {
+  const el = document.createElement("div"); el.className = "enc";
+  el.innerHTML = `<div class="dial" tabindex="0" role="slider" aria-label="${silk}"></div><div class="nudge"><button aria-label="${silk} left">‹</button><button aria-label="${silk} right">›</button></div><span class="silk">${silk}</span>${fn ? `<span class="fn">${fn}</span>` : ""}`;
+  const dial = el.querySelector(".dial"); let angle = 0, acc = 0, lastY = null;
+  const step = d => { if (!ex) return; ex.sim_encoder(idx, d); angle += d * 18; dial.style.transform = `rotate(${angle}deg)`; };
+  dial.addEventListener("wheel", e => { e.preventDefault(); step(e.deltaY < 0 ? 1 : -1); }, {passive: false});
+  dial.addEventListener("pointerdown", e => { lastY = e.clientY; dial.setPointerCapture(e.pointerId); });
+  dial.addEventListener("pointermove", e => { if (lastY === null) return; acc += lastY - e.clientY; lastY = e.clientY; while (Math.abs(acc) >= 8) { step(acc > 0 ? 1 : -1); acc -= 8 * Math.sign(acc); } });
+  dial.addEventListener("pointerup", () => { lastY = null; acc = 0; });
+  dial.addEventListener("keydown", e => { if (e.key === "ArrowUp" || e.key === "ArrowRight") { step(1); e.preventDefault(); } if (e.key === "ArrowDown" || e.key === "ArrowLeft") { step(-1); e.preventDefault(); } });
+  const [l, r] = el.querySelectorAll(".nudge button"); l.onclick = () => step(-1); r.onclick = () => step(1);
+  parent.appendChild(el);
+}
+function button(parent, i) {
+  const b = document.createElement("button"); b.className = "b"; b.type = "button";
+  b.innerHTML = `<span class="silk">${BTN[i][0]}</span><span class="fn">${BTN[i][1]}</span>`;
+  const down = e => { e.preventDefault(); buttons |= 1 << i; latch |= 1 << i; b.classList.add("down"); };
+  const up = () => { buttons &= ~(1 << i); b.classList.remove("down"); };
+  b.addEventListener("pointerdown", down); b.addEventListener("pointerup", up); b.addEventListener("pointerleave", up); b.addEventListener("pointercancel", up);
+  b.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.stopPropagation(); down(e); } });
+  b.addEventListener("keyup", e => { if (e.key === " " || e.key === "Enter") { e.stopPropagation(); up(); } });
+  btnEls[i] = b; parent.appendChild(b);
+}
+LEFT.forEach(e => encoder(document.getElementById("leftEnc"), e));
+RIGHT.forEach(e => encoder(document.getElementById("rightEnc"), e));
+button(document.getElementById("octs"), 0); button(document.getElementById("octs"), 1);
+for (let i = 2; i < 14; i++) button(document.getElementById("btns"), i);
+
+/* 27 keys, F3..G5: 16 white, 11 black */
+const keyBox = document.getElementById("keys");
+const isBlack = n => [1, 3, 6, 8, 10].includes(n % 12);
+const whites = []; for (let k = 0; k < 27; k++) if (!isBlack(53 + k)) whites.push(k);
+for (let k = 0; k < 27; k++) {
+  const el = document.createElement("div"); const black = isBlack(53 + k);
+  el.className = "k " + (black ? "bk" : "w");
+  const wi = black ? whites.indexOf(k - 1) : whites.indexOf(k), w = 100 / whites.length;
+  el.style.left = black ? `calc(${(wi + 1) * w}% - ${w * 0.3}%)` : `${wi * w}%`;
+  el.style.width = black ? `${w * 0.6}%` : `${w}%`;
+  const on = e => { e.preventDefault(); el.setPointerCapture?.(e.pointerId); mouseKeys |= 1 << k; keyLatch |= 1 << k; };
+  const off = () => { mouseKeys &= ~(1 << k); };
+  el.addEventListener("pointerdown", on); el.addEventListener("pointerup", off); el.addEventListener("pointercancel", off);
+  keyEls[k] = el; keyBox.appendChild(el);
+}
+/* F3 = key 0: a=F s=G d=A f=B g=C h=D j=E k=F l=G ;=A, black w=F# e=G# r=A# y=C# u=D# o=F# p=G# [=A# */
+const WHITE_MAP = {a: 0, s: 2, d: 4, f: 6, g: 7, h: 9, j: 11, k: 12, l: 14, ";": 16};
+const BLACK_MAP = {w: 1, e: 3, r: 5, y: 8, u: 10, o: 13, p: 15, "[": 17};
+const SHORT = {" ": 12, b: 3, Enter: 9, h: 13, Escape: 8};
+addEventListener("keydown", e => {
+  if (e.repeat || e.target.tagName === "INPUT") return;
+  const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  if (k === "h" || k === " " || k === "b" || k === "Enter" || k === "Escape") { buttons |= 1 << SHORT[k]; latch |= 1 << SHORT[k]; e.preventDefault(); return; }
+  const n = WHITE_MAP[k] ?? BLACK_MAP[k]; if (n !== undefined) { keys |= 1 << n; keyLatch |= 1 << n; e.preventDefault(); }
+});
+addEventListener("keyup", e => {
+  const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+  if (k in SHORT) buttons &= ~(1 << SHORT[k]);
+  const n = WHITE_MAP[k] ?? BLACK_MAP[k]; if (n !== undefined) keys &= ~(1 << n);
+});
+
+function loadFlash() {
+  try { const s = localStorage.getItem(SAVE_KEY); if (!s) return;
+    const bytes = Uint8Array.from(atob(s), c => c.charCodeAt(0)); new Uint8Array(ex.memory.buffer, ex.sim_flash() + SECTOR, bytes.length).set(bytes); } catch (e) {}
+}
+let flashSerial = 0;
+function saveFlash() {
+  const s = ex.sim_flash_serial(); if (s === flashSerial) return; flashSerial = s;
+  try { const b = new Uint8Array(ex.memory.buffer, ex.sim_flash() + SECTOR, 8192); let str = ""; for (const v of b) str += String.fromCharCode(v); localStorage.setItem(SAVE_KEY, btoa(str)); } catch (e) {}
+}
+
+const lcd = document.getElementById("lcd"), g2 = lcd.getContext("2d"), img = g2.createImageData(240, 240);
+let fbSerial = -1;
+function frame() {
+  if (ex) {
+    const s = ex.sim_fb_serial();
+    if (s !== fbSerial) {
+      fbSerial = s;
+      const fb = new Uint16Array(ex.memory.buffer, ex.sim_fb(), 240 * 240), d = img.data;
+      for (let i = 0; i < fb.length; i++) { const c = fb[i]; d[4 * i] = (c >> 11) << 3; d[4 * i + 1] = ((c >> 5) & 63) << 2; d[4 * i + 2] = (c & 31) << 3; d[4 * i + 3] = 255; }
+      g2.putImageData(img, 0, 0);
+    }
+    const leds = new Uint8Array(ex.memory.buffer, ex.sim_leds(), 41);
+    for (let i = 0; i < 14; i++) btnEls[i].classList.toggle("on", !!leds[i]);
+    for (let k = 0; k < 27; k++) { keyEls[k].classList.toggle("lit", !!leds[14 + k]); keyEls[k].classList.toggle("down", !!((keys | mouseKeys) & (1 << k))); }
+    saveFlash();
+  }
+  requestAnimationFrame(frame);
+}
+const master = document.getElementById("master");
+/* a press is held until the firmware has seen it at least once, so quick taps are never missed */
+function tick() { if (!ex) return; ex.sim_tick(Math.round(performance.now() - t0), buttons | latch, keys | mouseKeys | keyLatch, +master.value); latch = 0; keyLatch = 0; }
+
+async function start() {
+  const go = document.getElementById("go"), err = document.getElementById("err");
+  go.disabled = true;
+  try {
+    const bin = Uint8Array.from(atob(document.getElementById("wasm").textContent.trim()), c => c.charCodeAt(0));
+    const { instance } = await WebAssembly.instantiate(bin, {});
+    ex = instance.exports;
+    ex.sim_flash_erased(); loadFlash(); flashSerial = ex.sim_flash_serial();
+    t0 = performance.now(); ex.sim_init(0);
+    setInterval(tick, 8);
+    requestAnimationFrame(frame);
+  } catch (e) { err.textContent = "This browser could not run the simulator: " + e.message; go.disabled = false; return; }
+  try {
+    ctx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 44100 });
+    const node = ctx.createScriptProcessor(1024, 0, 2);
+    node.onaudioprocess = ev => {
+      const L = ev.outputBuffer.getChannelData(0), R = ev.outputBuffer.getChannelData(1);
+      for (let off = 0; off < L.length; off += 128) {
+        tick();
+        const a = new Float32Array(ex.memory.buffer, ex.sim_render(), 256);
+        for (let i = 0; i < 128; i++) { L[off + i] = a[2 * i]; R[off + i] = a[2 * i + 1]; }
+      }
+    };
+    node.connect(ctx.destination); await ctx.resume();
+  } catch (e) { err.textContent = "Audio could not start: " + e.message; }
+  document.getElementById("power").remove();
+}
+document.getElementById("go").addEventListener("click", start);
+}
+</script>
+</body>
+</html>
