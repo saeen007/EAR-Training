@@ -929,6 +929,13 @@ void groove_screen_mmc(unsigned command)
 }
 #ifdef FM1_HOST_TEST
 tb_ui_t *timbre_ui(void) { return &ui; }
+/* Jump straight to Free play, skipping the startup animation: used by the
+ * web emulator's ?mode=free link (the "editor" in fmhub.json). */
+void timbre_free_play(void)
+{
+    ui.map_cursor = (uint8_t)tb_lesson_count(); ui.map_challenge = 0;
+    load_challenge(tb_lesson_count(), 0);
+}
 uint8_t *timbre_target(void) { return target; }
 uint8_t *timbre_user(void) { return user; }
 tb_progress_t *timbre_progress(void) { return &progress; }

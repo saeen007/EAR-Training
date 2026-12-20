@@ -209,6 +209,7 @@ async function start() {
     ex = instance.exports;
     ex.sim_flash_erased(); loadFlash(); flashSerial = ex.sim_flash_serial();
     t0 = performance.now(); ex.sim_init(0);
+    if (/[?&]mode=free\b/.test(location.search) || location.hash === "#free") ex.sim_free_play();   /* the editor link */
     setInterval(tick, 8);
     requestAnimationFrame(frame);
   } catch (e) { err.textContent = "This browser could not run the simulator: " + e.message; go.disabled = false; return; }

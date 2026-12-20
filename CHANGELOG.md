@@ -11,6 +11,8 @@ Every version gets an entry here when it is made.
 - This changelog.
 - `fmhub.json` for the Firmware Hub: verification code, description, links
   to the emulator and cheat sheet, card image and colour.
+- The emulator opens straight into Free play with `?mode=free` (the
+  `editor` link in `fmhub.json`).
 - One-page cheat sheet (`docs/cheatsheet.pdf`, from `tools/cheatsheet.html`)
   and a 1200×630 card image (`docs/card.png`, from `tools/make_card.py`).
 - `tools/build_site.py` rebuilds the emulator and stamps the version from

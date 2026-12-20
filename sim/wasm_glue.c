@@ -62,6 +62,8 @@ EXPORT("sim_tick") void sim_tick(uint32_t ms, uint32_t buttons, uint32_t keys, u
     now_ms = ms; in.buttons = buttons; in.keys = keys; in.knob = (uint16_t)knob;
     groove_screen_control();
 }
+void timbre_free_play(void);
+EXPORT("sim_free_play") void sim_free_play(void) { timbre_free_play(); }
 EXPORT("sim_encoder") void sim_encoder(unsigned i, int delta) { if (i < 7) in.encoders[i] = (int16_t)(in.encoders[i] + delta); }
 EXPORT("sim_render") float *sim_render(void)
 {
