@@ -219,9 +219,9 @@ first. Returning to stock V15 uses M-VAVE's updater.
   uses the sector below). A large stock sample bank there would be overwritten,
   so back it up.
 - **Debugging a crash:** `linux/debug-bundle.sh` builds and packs the build
-  log, disassembly, ELF and map into `ear-training-debug.tar.gz`. The GLO
-  screen's KNOB 4 self test records flash checkpoints, so after a reset the
-  lesson map shows the last step reached.
+  log, disassembly, ELF and map into `ear-training-debug.tar.gz`. GLO KNOB 4
+  runs a float fault test with flash checkpoints, so after a reset the lesson
+  map shows which kind of float fault the chip can't take.
 
 ## License
 
@@ -242,12 +242,12 @@ app/timbre/gfx.*        display list + 16-row band renderer for the 240x240 LCD
 app/timbre/progress.*   stars and settings in flash
 app/timbre/tbmath.h     fast maths without int/float conversion or division (see above)
 app/timbre/crumb.*      flash checkpoints for the self test
-app/timbre/selftest.*   GLO KNOB 4 self test
+app/timbre/selftest.*   GLO KNOB 4 float fault test
 app/timbre/keep_sdk.c   keeps SDK functions the linker needs
 app/board/audio.c       hook: renders EAR TRAINING instead of the stock engine
 app/audio_output.c      hook: MASTER level
 app/midi_router.c       hook: MIDI in plays EAR TRAINING
-app/version.h           V20, product FM-1_8710020
+app/version.h           V21, product FM-1_8710021
 linux/                  Linux build: build.py, fm1_package.py (port of Package.cs), get_toolchain.sh, debug-bundle.sh
 host/                   desktop tests (engine, curriculum, scripted UI with screenshots)
 sim/                    browser simulator: the same code compiled to WebAssembly

@@ -314,15 +314,15 @@ static void viz_wave(unsigned wave, unsigned pw)
 }
 static float filter_db(unsigned type, float hz, float res, float f)
 {
-    float x = f * tb_recip(hz), k = 2.0f - 1.97f * res;
+    float x = f * tb_recip_f(hz), k = 2.0f - 1.97f * res;
     float x2 = x * x, re = 1.0f - x2, im = k * x;
     float m2 = re * re + im * im;
     float g;
     switch (type) {
-    case FT_HP: g = x2 * x2 * tb_recip(m2); break;
-    case FT_BP: g = (k * x) * (k * x) * tb_recip(m2); break;
-    case FT_LP24: { float im2 = 1.4142f * x; g = tb_recip(m2 * (re * re + im2 * im2)); break; }
-    default: g = tb_recip(m2); break;
+    case FT_HP: g = x2 * x2 * tb_recip_f(m2); break;
+    case FT_BP: g = (k * x) * (k * x) * tb_recip_f(m2); break;
+    case FT_LP24: { float im2 = 1.4142f * x; g = tb_recip_f(m2 * (re * re + im2 * im2)); break; }
+    default: g = tb_recip_f(m2); break;
     }
     return 10.0f * tb_log2(g + 1e-9f) * 0.30103f;
 }
@@ -354,7 +354,7 @@ static void viz_env(unsigned base)
     float wa = 6.0f + 50.0f * tb_exp2(0.5f * tb_log2(a)), wd = 6.0f + 50.0f * tb_exp2(0.5f * tb_log2(d)), wr = 6.0f + 50.0f * tb_exp2(0.5f * tb_log2(r));
     int x0 = 20, y0 = 150, top = 60, x1 = x0 + tb_floor(wa), x2 = x1 + tb_floor(wd), x3 = x2 + 40, x4 = x3 + tb_floor(wr);
     int ys = y0 - tb_floor(s * tb_i2f(y0 - top));
-    if (x4 > 220) { float sc = 200.0f * tb_recip(tb_i2f(x4 - x0)); x1 = x0 + tb_floor(tb_i2f(x1 - x0) * sc); x2 = x0 + tb_floor(tb_i2f(x2 - x0) * sc); x3 = x0 + tb_floor(tb_i2f(x3 - x0) * sc); x4 = 220; }
+    if (x4 > 220) { float sc = 200.0f * tb_recip_f(tb_i2f(x4 - x0)); x1 = x0 + tb_floor(tb_i2f(x1 - x0) * sc); x2 = x0 + tb_floor(tb_i2f(x2 - x0) * sc); x3 = x0 + tb_floor(tb_i2f(x3 - x0) * sc); x4 = 220; }
     int16_t xy[] = {(int16_t)x0, (int16_t)y0, (int16_t)x1, (int16_t)top, (int16_t)x2, (int16_t)ys, (int16_t)x3, (int16_t)ys, (int16_t)x4, (int16_t)y0};
     gfx_line(20, y0, 220, y0, C_LINE);
     gfx_poly(xy, 5, C_CYAN);
@@ -507,7 +507,7 @@ static void draw_settings(void)
 {
     gfx_fill(0, 0, 240, 26, C_BAR);
     gfx_text(8, 10, "SETTINGS", 1, C_TEXT);
-    gfx_text_right(232, 10, "EAR TRAINING V20", 1, C_DIM);
+    gfx_text_right(232, 10, "EAR TRAINING V21", 1, C_DIM);
     static const char *const diff[] = {"EASY", "NORMAL", "HARD"};
     gfx_text(10, 44, "KNOB 1  DIFFICULTY", 1, C_DIM);
     gfx_text(10, 58, diff[progress.difficulty], 2, C_CYAN);
@@ -515,12 +515,10 @@ static void draw_settings(void)
     gfx_text(10, 106, "KNOB 2  UNLOCK ALL LESSONS", 1, C_DIM);
     gfx_text(10, 120, progress.unlock_all ? "ON" : "OFF", 2, C_CYAN);
     gfx_text(10, 138, "HOLD REC 3 SECONDS: RESET PROGRESS", 1, C_DIM);
-    gfx_text(10, 148, "KNOB 4: RIGHT MATHS TEST, LEFT FAULTS", 1, C_DIM);
+    gfx_text(10, 148, "KNOB 4: FLOAT FAULT TEST", 1, C_DIM);
     char t[40], *o = t;
     /* audio test mode and load, for tracking down hardware problems */
-    static const char *const modes[] = {"NORMAL", "NO NOTES", "TEST TONE", "S1 START", "S2 ENVELOPE",
-                                        "S3 MODULATION", "S4A PITCH", "S4B UNISON", "S4C LEVELS",
-                                        "S4D FILTER SETUP", "S4E AMP", "S5 OSCILLATORS", "S6 FILTERS"};
+    static const char *const modes[] = {"NORMAL", "NO NOTES", "TEST TONE"};
     o = s_cat(o, "KNOB 3 AUDIO: "); s_cat(o, modes[tb_synth_diag()]);
     gfx_text(10, 168, t, 1, tb_synth_diag() ? C_AMBER : C_DIM);
     {
@@ -733,8 +731,7 @@ static void buttons(uint32_t now_b, const int16_t *enc)
             tb_synth_set_diag((unsigned)(m < 0 ? 0 : m >= DIAG_COUNT ? DIAG_COUNT - 1 : m)); ui.dirty = 1;
         }
         if (enc[E_K1 + 3]) {   /* KNOB 4: float self test */
-            if (enc[E_K1 + 3] > 0) { tb_selftest(); notice("MATHS TEST PASSED: NO RESET", 4000); }
-            else { tb_selftest_faults(); notice("FAULT TEST PASSED: NO RESET", 4000); }
+            tb_selftest_faults(); notice("FAULT TEST PASSED: NO RESET", 4000);
             ui.dirty = 1;
         }
         if (down & BTN(B_REC)) ui.rec_down_at = now;

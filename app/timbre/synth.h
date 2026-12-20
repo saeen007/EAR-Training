@@ -59,9 +59,7 @@ enum { TB_COST_BUDGET_DEFAULT = 56 };
 void tb_synth_set_budget(unsigned units);
 unsigned tb_synth_budget(void);
 /* Diagnostics */
-enum { DIAG_NORMAL, DIAG_NO_NOTES, DIAG_TONE, DIAG_S1_START, DIAG_S2_ENV, DIAG_S3_MOD,
-       DIAG_S4A_PITCH, DIAG_S4B_UNISON, DIAG_S4C_LEVELS, DIAG_S4D_FILTERS, DIAG_S4E_AMP,
-       DIAG_S5_OSC, DIAG_S6_FILTER, DIAG_COUNT };
+enum { DIAG_NORMAL, DIAG_NO_NOTES, DIAG_TONE, DIAG_COUNT };
 void tb_synth_set_diag(unsigned mode);
 unsigned tb_synth_diag(void);
 unsigned tb_active_voices(void);

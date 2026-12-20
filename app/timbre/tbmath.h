@@ -56,6 +56,9 @@ TB_INLINE float tb_recip(float x)
     return y.f;
 }
 #define TB_DIV(a, b) ((a) * tb_recip(b))
+/* The same as a real function, for code that isn't per-sample: one copy
+ * instead of an inlined one at every call (flash is tight). In synth.c. */
+float tb_recip_f(float x);
 TB_INLINE float tb_i2f(int32_t x)
 {
     union { float f; int32_t i; } u;

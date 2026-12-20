@@ -79,6 +79,7 @@ void tb_midi_message(const uint8_t *m, unsigned n)
         else if (a == 120 || a == 123) tb_midi_all_off();
     } else if (st == 0xe0 && n > 2) tb_pitch_bend((int)((b << 7) | a) - 8192);
 }
+float tb_recip_f(float x) { return tb_recip(x); }
 void tb_synth_set_patches(const uint8_t *target, const uint8_t *user) { patch_target = target; patch_user = user; }
 void tb_synth_select(unsigned which) { selected = which ? TB_PATCH_USER : TB_PATCH_TARGET; }
 unsigned tb_synth_selected(void) { return selected; }
@@ -215,10 +216,9 @@ static RT void held_remove(unsigned note)
     for (unsigned i = 0; i < held_count; ++i)
         if (held[i] == note) { for (unsigned j = i; j + 1 < held_count; ++j) held[j] = held[j + 1]; --held_count; return; }
 }
-/* Audio test modes (GLO settings, KNOB 3), for finding a hardware fault.
- * Each stage runs the voice code only up to that point (see voice_run). */
+/* Audio test modes (GLO settings, KNOB 3): normal, no notes, or a plain
+ * test tone, for telling an audio-path fault from a synth fault. */
 static volatile unsigned diag_mode;
-static volatile float diag_sink; /* diagnostic paths store results here so nothing is skipped */
 void tb_synth_set_diag(unsigned m) { diag_mode = m < DIAG_COUNT ? m : 0; }
 unsigned tb_synth_diag(void) { return diag_mode; }
 static RT void note_on(unsigned note, unsigned vel)
@@ -349,18 +349,18 @@ TB_INLINE float osc(unsigned wave, float p, float dt, float pw)
     }
 }
 typedef struct { float a1, a2, a3, k, b1, b2, b3, drive, dgain; uint8_t type; } filt_t;
-TB_INLINE void filt_set(filt_t *f, unsigned type, float hz, float res, float drive)
+static RT __attribute__((noinline)) void filt_set(filt_t *f, unsigned type, float hz, float res, float drive)
 {
     hz = tb_clamp(hz, 10.0f, 18000.0f);
     float g = tb_tan(TB_PI * hz / TB_SR);
     float k = 2.0f - 1.97f * tb_clamp(res, 0.0f, 1.0f);
     f->type = (uint8_t)type;
     f->k = k;
-    f->a1 = tb_recip(1.0f + g * (g + k)); f->a2 = g * f->a1; f->a3 = g * f->a2;
+    f->a1 = tb_recip_f(1.0f + g * (g + k)); f->a2 = g * f->a1; f->a3 = g * f->a2;
     /* second LP24 stage: Butterworth damping at the same frequency */
-    f->b1 = tb_recip(1.0f + g * (g + 1.4142f)); f->b2 = g * f->b1; f->b3 = g * f->b2;
+    f->b1 = tb_recip_f(1.0f + g * (g + 1.4142f)); f->b2 = g * f->b1; f->b3 = g * f->b2;
     f->drive = 1.0f + drive;
-    f->dgain = (1.0f + 0.15f * drive) * tb_recip(1.0f + 0.85f * drive);
+    f->dgain = (1.0f + 0.15f * drive) * tb_recip_f(1.0f + 0.85f * drive);
 }
 TB_INLINE float svf_lp(svf_t *s, const filt_t *f, float k, float a1, float a2, float a3, float x, float *bp, float *hp)
 {
@@ -399,27 +399,27 @@ TB_INLINE float lfo_value(unsigned wave, float phase, float sh)
     }
 }
 /* One control step of an ADSR, n samples long. Returns 1 when finished. */
-TB_INLINE int env_step(float *lvl, uint8_t *stage, unsigned a, unsigned d, unsigned s, unsigned r, int gate)
+static RT __attribute__((noinline)) int env_step(float *lvl, uint8_t *stage, unsigned a, unsigned d, unsigned s, unsigned r, int gate)
 {
     const float n = (float)CTRL;
     float sus = tb_unit(s);
     if (!gate && *stage != STAGE_OFF) *stage = STAGE_RELEASE;
     switch (*stage) {
     case STAGE_ATTACK: {
-        float c = 1.0f - tb_exp(-n * 1.466f * tb_recip(tb_env_seconds(a) * TB_SR));
+        float c = 1.0f - tb_exp(-n * 1.466f * tb_recip_f(tb_env_seconds(a) * TB_SR));
         *lvl += (1.3f - *lvl) * c;
         if (*lvl >= 1.0f) { *lvl = 1.0f; *stage = STAGE_DECAY; }
         break;
     }
     case STAGE_DECAY: {
-        float c = 1.0f - tb_exp(-n * 6.9f * tb_recip(tb_env_seconds(d) * TB_SR));
+        float c = 1.0f - tb_exp(-n * 6.9f * tb_recip_f(tb_env_seconds(d) * TB_SR));
         *lvl += (sus - *lvl) * c;
         if (tb_abs(*lvl - sus) < 0.0005f) { *lvl = sus; *stage = STAGE_SUSTAIN; }
         break;
     }
     case STAGE_SUSTAIN: *lvl += (sus - *lvl) * 0.05f; break;
     case STAGE_RELEASE: {
-        float c = 1.0f - tb_exp(-n * 6.9f * tb_recip(tb_env_seconds(r) * TB_SR));
+        float c = 1.0f - tb_exp(-n * 6.9f * tb_recip_f(tb_env_seconds(r) * TB_SR));
         *lvl -= *lvl * c;
         if (*lvl < 0.0001f) { *lvl = 0; *stage = STAGE_OFF; return 1; }
         break;
@@ -432,17 +432,13 @@ TB_INLINE int env_step(float *lvl, uint8_t *stage, unsigned a, unsigned d, unsig
 /* ---- Voice render: CTRL samples into L/R accumulators ---- */
 static RT void voice_run(voice_t *v, const uint8_t *P, float *outL, float *outR, unsigned uni_cap)
 {
-    unsigned stage = diag_mode;
-    if (stage == DIAG_S1_START) { if (!v->gate) v->active = 0; return; }
     /* Envelopes */
     int done = env_step(&v->aenv, &v->astage, P[P_AE_A], P[P_AE_D], P[P_AE_S], P[P_AE_R], v->gate);
     env_step(&v->e2, &v->e2stage, P[P_E2_A], P[P_E2_D], P[P_E2_S], P[P_E2_R], v->gate);
     v->lfo_age += (float)CTRL / TB_SR;
-
-    if (stage == DIAG_S2_ENV) { if (done) v->active = 0; return; }
     /* Glide */
     if (P[P_GLIDE]) {
-        float c = 1.0f - tb_exp(-(float)CTRL * 4.6f * tb_recip(tb_glide_seconds(P[P_GLIDE]) * TB_SR));
+        float c = 1.0f - tb_exp(-(float)CTRL * 4.6f * tb_recip_f(tb_glide_seconds(P[P_GLIDE]) * TB_SR));
         v->pitch += (v->target - v->pitch) * c;
     } else v->pitch = v->target;
 
@@ -454,7 +450,7 @@ static RT void voice_run(voice_t *v, const uint8_t *P, float *outL, float *outR,
         unsigned base = l ? P_L2_WAVE : P_L1_WAVE;
         float fade = 1.0f;
         if (P[base + 3]) {
-            fade = v->lfo_age * tb_recip(tb_env_seconds(P[base + 3]));
+            fade = v->lfo_age * tb_recip_f(tb_env_seconds(P[base + 3]));
             if (fade > 1.0f) fade = 1.0f;
         }
         src[MS_LFO1 + l] = lfo_value(P[base], v->lfo_phase[l], v->lfo_sh[l]) * fade;
@@ -489,11 +485,8 @@ static RT void voice_run(voice_t *v, const uint8_t *P, float *outL, float *outR,
     float base = v->pitch + bend_semis + md[MD_PITCH] * 24.0f;
     float n1 = base + tb_i2f((int32_t)P[P_O1_OCT] - 3) * 12.0f + tb_i2f((int32_t)P[P_O1_SEMI] - 12) + tb_i2f((int32_t)P[P_O1_FINE] - 50) * 0.01f + md[MD_O1_PITCH] * 24.0f;
     float n2 = base + tb_i2f((int32_t)P[P_O2_OCT] - 3) * 12.0f + tb_i2f((int32_t)P[P_O2_SEMI] - 12) + tb_i2f((int32_t)P[P_O2_FINE] - 50) * 0.01f + md[MD_O2_PITCH] * 24.0f;
-    if (stage == DIAG_S3_MOD) { if (done) v->active = 0; return; }
     float f1 = 440.0f * tb_exp2((n1 - 69.0f) * (1.0f / 12.0f));
     float f2 = 440.0f * tb_exp2((n2 - 69.0f) * (1.0f / 12.0f));
-
-    if (stage == DIAG_S4A_PITCH) { diag_sink = f1 + f2; if (done) v->active = 0; return; }
     /* Unison layout */
     unsigned u = P[P_UNI_VOICES] + 1U;
     if (u > uni_cap) u = uni_cap;
@@ -508,7 +501,7 @@ static RT void voice_run(voice_t *v, const uint8_t *P, float *outL, float *outR,
     /* The FM-1 resets on a float division by zero, and the compiler turned
      * 1 / (u > 1 ? u - 1 : 1) into (u > 1 ? 1 / (u - 1) : 1), dividing by
      * zero when u = 1 (V13 test 162). tb_recip never divides. */
-    float inv_span = tb_recip(tb_i2f((int32_t)(u > 1 ? u - 1 : 1)));
+    float inv_span = tb_recip_f(tb_i2f((int32_t)(u > 1 ? u - 1 : 1)));
     for (unsigned j = 0; j < u; ++j) {
         float x = u > 1 ? 2.0f * tb_i2f((int32_t)j) * inv_span - 1.0f : 0.0f;
         int centre = u == 1 || (u & 1 ? !tb_nonzero(x) : tb_abs(x) <= inv_span + 0.001f);
@@ -526,8 +519,6 @@ static RT void voice_run(voice_t *v, const uint8_t *P, float *outL, float *outR,
     /* keep loudness steady as voices are added: 1/sqrt(sum of squares) */
     float norm = u > 1 && sum2 > 0 ? tb_exp2(-0.5f * tb_log2(sum2)) : 1.0f;
     if (stereo) norm *= 1.41421356f;
-
-    if (stage == DIAG_S4B_UNISON) { diag_sink = norm + inc1[0] + inc2[0] + gl[0] + gr[0] + sum2; if (done) v->active = 0; return; }
     /* Levels: squared for an even loudness feel */
     float l1 = tb_clamp(tb_unit(P[P_O1_LVL]) + md[MD_O1_LVL], 0, 1); l1 *= l1 * norm;
     float l2 = tb_clamp(tb_unit(P[P_O2_LVL]) + md[MD_O2_LVL], 0, 1); l2 *= l2 * norm;
@@ -551,12 +542,6 @@ static RT void voice_run(voice_t *v, const uint8_t *P, float *outL, float *outR,
     float wna = tb_i2f(rn != ROUTE_F2), wnb = tb_i2f(rn != ROUTE_F1);
     int need2 = (r1 != ROUTE_F1 && l1 > 0) || (r2 != ROUTE_F1 && l2 > 0) || (rs != ROUTE_F1 && ls > 0) || (rn != ROUTE_F1 && ln > 0) || P[P_F_ROUTE] == FROUTE_SER;
 
-    if (stage == DIAG_S4C_LEVELS) {
-        diag_sink = l1 + l2 + ls + ln + pw1 + pw2 + sub_inc + nz_c + nz_gain + w1a + w1b + w2a + w2b + wsa + wsb + wna + wnb
-                    + tb_i2f(need2) + tb_i2f((int32_t)(w1 + w2 + sync + subw));
-        if (done) v->active = 0;
-        return;
-    }
     /* Filters */
     static filt_t F1 AL, F2 AL;
     float key = tb_i2f((int32_t)v->note - 60);
@@ -574,12 +559,6 @@ static RT void voice_run(voice_t *v, const uint8_t *P, float *outL, float *outR,
         filt_set(&F2, P[P_F2_TYPE], tb_cutoff_hz(P[P_F2_CUT]) * tb_exp2(semis * (1.0f / 12.0f)),
                  tb_unit(P[P_F2_RES]) + md[MD_RES2], d * d * 15.0f);
     }
-    if (stage == DIAG_S4D_FILTERS) {
-        diag_sink = F1.a1 + F1.a2 + F1.a3 + F1.k + F1.b1 + F1.drive + F2.a1 + F2.a2 + F2.a3 + F2.k + F2.b1 + F2.drive
-                    + tb_i2f(F1.type + F2.type) + key;
-        if (done) v->active = 0;
-        return;
-    }
     unsigned serial = P[P_F_ROUTE] == FROUTE_SER;
     float bal = tb_unit(P[P_F_BAL]);
     float g1 = serial ? 0.0f : tb_clamp(2.0f * (1.0f - bal), 0, 1);
@@ -589,7 +568,6 @@ static RT void voice_run(voice_t *v, const uint8_t *P, float *outL, float *outR,
     float vsens = tb_unit(P[P_VEL]);
     float velg = 1.0f - vsens * (1.0f - tb_i2f(v->vel) * (1.0f / 127.0f));
     float amp = v->aenv * velg * tb_clamp(1.0f + md[MD_AMP], 0.0f, 2.0f);
-    if (stage == DIAG_S4E_AMP) { v->amp_prev = amp; diag_sink = amp + g1 + g2; if (done) v->active = 0; return; }
     float amp0 = v->amp_prev, damp = (amp - amp0) * (1.0f / CTRL);
     v->amp_prev = amp;
 
@@ -624,8 +602,7 @@ static RT void voice_run(voice_t *v, const uint8_t *P, float *outL, float *outR,
         if (stereo) { aL *= 0.7071f; bL *= 0.7071f; aR *= 0.7071f; bR *= 0.7071f; }
         float a = amp0 + damp * tb_i2f((int32_t)i);
         float yL, yR = 0;
-        if (stage == DIAG_S5_OSC) { yL = aL + bL; yR = aR + bR; }
-        else if (serial) {
+        if (serial) {
             yL = filt_run(v->f[1][0], &F2, filt_run(v->f[0][0], &F1, aL) + bL);
             if (stereo) yR = filt_run(v->f[1][1], &F2, filt_run(v->f[0][1], &F1, aR) + bR);
         } else {
