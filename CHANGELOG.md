@@ -10,7 +10,7 @@ Every version gets an entry here when it is made.
   the browser emulator, rebuilt from this version's code.
 - This changelog.
 - `fmhub.json` for the Firmware Hub: verification code, description, links
-  to the emulator and cheat sheet, card image and colour.
+  to the emulator, Free play editor, cheat sheet and video, card image and colour.
 - The emulator opens straight into Free play with `?mode=free` (the
   `editor` link in `fmhub.json`).
 - One-page cheat sheet (`docs/cheatsheet.pdf`, from `tools/cheatsheet.html`)
