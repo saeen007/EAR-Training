@@ -35,8 +35,13 @@ int main(void)
 
     stub_flash_clear(); stub_in.knob = 800;
     groove_screen_init(); tb_ui_t *ui = timbre_ui();
-    shot("boot");
-    run(1500); CHECK(ui->screen == S_MAP, "boot did not reach map"); shot("map");
+    run(400); shot("boot_wave");
+    run(500); shot("boot_wave2");
+    run(450); shot("boot_ear");
+    run(700); shot("boot_training");
+    run(400); shot("boot");   /* each shot adds 60 ms: this one is at about 2.6 s */
+    CHECK(ui->screen == S_BOOT, "boot animation ended too soon");
+    run(500); CHECK(ui->screen == S_MAP, "boot did not reach map"); shot("map");
     turn(6, 2); shot("map_challenge3");
     turn(6, -2);
     turn(1, 1); press(B_PLAY, 50); CHECK(ui->screen == S_MAP, "locked lesson started"); shot("map_locked");

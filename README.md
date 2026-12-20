@@ -93,6 +93,9 @@ an audio overrun, EAR TRAINING lowers the budget by itself and shows "CPU GUARD"
 
 ## Controls
 
+At power-on a 3-second animation plays: an oscilloscope trace sweeps through
+the four waveforms, then the title drops in. Any button, key or knob skips it.
+
 | FM-1 control | In EAR TRAINING |
 |---|---|
 | MASTER | Volume |
@@ -244,7 +247,7 @@ app/timbre/keep_sdk.c   keeps SDK functions the linker needs
 app/board/audio.c       hook: renders EAR TRAINING instead of the stock engine
 app/audio_output.c      hook: MASTER level
 app/midi_router.c       hook: MIDI in plays EAR TRAINING
-app/version.h           V19, product FM-1_8710019
+app/version.h           V20, product FM-1_8710020
 linux/                  Linux build: build.py, fm1_package.py (port of Package.cs), get_toolchain.sh, debug-bundle.sh
 host/                   desktop tests (engine, curriculum, scripted UI with screenshots)
 sim/                    browser simulator: the same code compiled to WebAssembly

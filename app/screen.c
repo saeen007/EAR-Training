@@ -507,7 +507,7 @@ static void draw_settings(void)
 {
     gfx_fill(0, 0, 240, 26, C_BAR);
     gfx_text(8, 10, "SETTINGS", 1, C_TEXT);
-    gfx_text_right(232, 10, "EAR TRAINING V19", 1, C_DIM);
+    gfx_text_right(232, 10, "EAR TRAINING V20", 1, C_DIM);
     static const char *const diff[] = {"EASY", "NORMAL", "HARD"};
     gfx_text(10, 44, "KNOB 1  DIFFICULTY", 1, C_DIM);
     gfx_text(10, 58, diff[progress.difficulty], 2, C_CYAN);
@@ -543,11 +543,76 @@ static void draw_settings(void)
     notice_strip();
     bottom_hint("GLO TO CLOSE");
 }
+/* ---- Startup animation (about 3 s; any button, key or knob skips it) ----
+ * 0-1.1 s   an oscilloscope trace sweeps in, passing through the synth's four
+ *           waves: sine, triangle, saw, square
+ * 1.1-1.6 s the trace settles into a slow sine and sinks below the title,
+ *           while E, A, R drop in one by one
+ * 1.6-2.3 s TRAINING, then the subtitle, fade in
+ * Integer/float handling follows tbmath.h: no conversions, no division. */
+enum { BOOT_MS = 3000 };
+static uint16_t mix565(uint16_t a, uint16_t b, unsigned t256)   /* a -> b, t in 0..256 */
+{
+    unsigned ar = a >> 11, ag = (a >> 5) & 63, ab = a & 31, br = b >> 11, bg = (b >> 5) & 63, bb = b & 31;
+    unsigned r = (ar * (256 - t256) + br * t256) >> 8, g = (ag * (256 - t256) + bg * t256) >> 8, bl = (ab * (256 - t256) + bb * t256) >> 8;
+    return (uint16_t)((r << 11) | (g << 5) | bl);
+}
+static unsigned ramp256(uint32_t t, uint32_t start, uint32_t len)   /* 0 before start, 256 after start+len */
+{
+    if (t <= start) return 0;
+    if (t >= start + len) return 256;
+    return (t - start) * 256u / len;
+}
+static float wave_shape(unsigned w, float ph)   /* ph in [0,1) */
+{
+    switch (w & 3u) {
+    case 0: return tb_sin1(ph);
+    case 1: return ph < 0.25f ? 4.0f * ph : ph < 0.75f ? 2.0f - 4.0f * ph : 4.0f * ph - 4.0f;
+    case 2: return 2.0f * ph - 1.0f;
+    default: return ph < 0.5f ? 0.85f : -0.85f;
+    }
+}
 static void draw_boot(void)
 {
-    gfx_text_center(120, 64, "EAR", 6, C_AMBER);
-    gfx_text_center(120, 120, "TRAINING", 3, C_AMBER);
-    gfx_text_center(120, 158, "LEARN SYNTHESIS BY LISTENING", 1, C_DIM);
+    uint32_t t = fm1_millis() - ui.boot_at;
+    float ft = tb_i2f((int32_t)(t > 4000u ? 4000u : t));
+    /* the trace */
+    float settle = tb_clamp((ft - 1100.0f) * (1.0f / 500.0f), 0.0f, 1.0f);   /* 0 = four waves, 1 = slow sine */
+    float amp = 40.0f + (7.0f - 40.0f) * settle, cy = 120.0f + (200.0f - 120.0f) * settle;
+    float scroll = ft * 0.0009f;
+    int head = t >= 1100u ? 240 : (int)(t * 240u / 1100u);
+    int16_t xy[2 * 49];
+    unsigned n = 0;
+    for (int x = 0; x <= 240 && x <= head + 4; x += 5) {
+        float fx = tb_i2f(x);
+        float ph = fx * (3.0f / 240.0f) + scroll;
+        ph -= tb_i2f(tb_floor(ph));
+        unsigned zone = (unsigned)x / 60u;                                 /* sine | triangle | saw | square */
+        float b = tb_clamp((tb_i2f(x % 60) - 45.0f) * (1.0f / 15.0f), 0.0f, 1.0f);   /* blend into the next wave */
+        float v = wave_shape(zone, ph) * (1.0f - b) + wave_shape(zone + 1u, ph) * b;
+        float slow = fx * (1.0f / 240.0f) + scroll * 0.5f;
+        slow -= tb_i2f(tb_floor(slow));
+        v = v + (tb_sin1(slow) - v) * settle;
+        xy[2 * n] = (int16_t)x;
+        xy[2 * n + 1] = (int16_t)tb_f2i_round(cy - v * amp);
+        ++n;
+    }
+    uint16_t trace = mix565(C_CYAN, C_FAINT, ramp256(t, 1600, 700));
+    if (t < 1100u) gfx_line(0, 120, 240, 120, C_BAR);                       /* scope centre line */
+    if (n > 1) gfx_poly(xy, n, trace);
+    if (t < 1100u && n) gfx_fill(xy[2 * (n - 1)] - 2, xy[2 * n - 1] - 2, 5, 5, C_TEXT);   /* the bright head */
+    /* E, A, R drop in */
+    static const char *const letters[3] = {"E", "A", "R"};
+    int adv = (int)gfx_text_width("E", 6) + 6, x0 = 120 - (int)gfx_text_width("EAR", 6) / 2;
+    for (unsigned i = 0; i < 3; ++i) {
+        unsigned f = ramp256(t, 1150u + 150u * i, 180);
+        if (!f) continue;
+        int drop = (int)((256u - f) * 14u / 256u);
+        gfx_text(x0 + (int)i * adv, 52 - drop, letters[i], 6, mix565(C_BACK, C_AMBER, f));
+    }
+    unsigned ft2 = ramp256(t, 1650, 350), ft3 = ramp256(t, 2000, 300);
+    if (ft2) gfx_text_center(120, 112, "TRAINING", 3, mix565(C_BACK, C_AMBER, ft2));
+    if (ft3) gfx_text_center(120, 150, "LEARN SYNTHESIS BY LISTENING", 1, mix565(C_BACK, C_DIM, ft3));
 }
 static void draw(void)
 {
@@ -828,7 +893,7 @@ void groove_screen_control(void)
     master(c.knob);
     keys(c.keys);
     buttons(c.buttons, c.encoders);
-    if (ui.screen == S_BOOT && now - ui.boot_at > 1400u) { ui.screen = S_MAP; ui.dirty = 1; }
+    if (ui.screen == S_BOOT && now - ui.boot_at > BOOT_MS) { ui.screen = S_MAP; ui.dirty = 1; }
     /* matched: show it for a moment, then the next sound (longer when a lesson finishes) */
     if (ui.screen != S_MATCHED) ui.matched_at = 0;
     else if (ui.matched_at && (int32_t)(now - ui.matched_at) > (passed(ui.lesson) == lesson()->count ? 4000 : 2500)) {
@@ -850,7 +915,7 @@ void groove_screen_control(void)
         }
         ui.overruns = st.overruns; ui.underruns = under; ui.guard_at = now | 1u;
     }
-    if (ui.dirty || now - ui.frame_at > 250u) {
+    if (ui.dirty || now - ui.frame_at > (ui.screen == S_BOOT ? 33u : 250u)) {   /* ~30 fps while animating */
         ui.dirty = 0; ui.frame_at = now;
         draw();
     }
