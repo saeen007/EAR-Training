@@ -252,8 +252,9 @@ folder `/docs`). For a new version:
 
 ## License
 
-The app code is GPL-3.0 with the linking exception, like M-VAVE's FM1 Open
-SDK it is built on (see `LICENSE.md`, `THIRD_PARTY.md` and
+EAR TRAINING is by Junaid Syed and licensed under the **GNU GPL version 3**
+(`LICENSE`). Like M-VAVE's FM1 Open SDK it is built on, the app code also
+carries M-VAVE's linking exception for the binary SDK (see `LICENSE.md`, `THIRD_PARTY.md` and
 `FM1-OPEN-README.md`). `sdk/lib/libfm1_engine.a` and the stock firmware in
 `sdk/firmware/` are M-VAVE's, as published in FM1 Open.
 

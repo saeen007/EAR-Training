@@ -1,7 +1,7 @@
 {
   "verify": "hub-05259528",
   "what": "A sound-matching synth trainer: hear a target sound, rebuild it with the knobs and check your match. 16 lessons and 71 sounds, from single waveforms to classic patches.",
-  "author": "saeen007",
+  "author": "Junaid Syed",
   "kinds": [
     "synth"
   ],
